@@ -1757,7 +1757,9 @@
   /* ===== লাইভ ডেটা (Firestore: sgx/site, sgx/reviews) =====
      পেজ প্রথমে ভেতরের সাজানো ডেটা (বা এই ফোনে জমা কপি) দিয়ে সাথে
      সাথে খোলে, তারপর Firestore থেকে মালিকের সর্বশেষ বদল এনে আবার
-     সাজায়। ডকুমেন্টে পুরো DATA একটা `json` লেখা হিসেবে থাকে।
+     সাজায়। ডকুমেন্ট দুই ফরম্যাটের যেকোনোটায় থাকতে পারে — পুরো DATA
+     একটা `json` লেখা হিসেবে, অথবা অ্যাডমিন অ্যাপের structured fields
+     হিসেবে; parseCloudDoc দুটোই পড়ে।
      নেট না থাকলে বা নিয়ম (rules) এখনো চালু না হলে চুপচাপ ভেতরের
      ডেটাই থাকে — কাস্টমার কোনো এরর দেখে না।
      অ্যাডমিন প্যানেলে Google/ইমেইল লগইন থাকলে প্রতিটা সেভ Firestore-এ
@@ -1776,16 +1778,47 @@
       && Array.isArray(d.settings.steps) && Array.isArray(d.settings.faq)
       && d.services.every(function(sv){ return sv && sv.uid && sv.name && Array.isArray(sv.plans); }));
   }
+  /* Firestore REST-এর structured value → সাধারণ JS মান।
+     অ্যাডমিন অ্যাপ (admin.html) Firebase SDK দিয়ে plain object সেভ করে,
+     তাই ডকুমেন্ট আসে fields.categories.arrayValue.values[].mapValue…
+     আকারে — কোনো `json` লেখা থাকে না। আগের reader শুধু `json` খুঁজত,
+     ফলে অ্যাডমিনের বদল সার্ভারে থাকলেও সাইট ভেতরের পুরনো দামই দেখাত।
+     এখন দুই ফরম্যাটই পড়া হয়: (ক) json string field, (খ) structured। */
+  function fsValue(v){
+    if (!v || typeof v !== 'object') return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('booleanValue' in v) return !!v.booleanValue;
+    if ('nullValue' in v) return null;
+    if ('timestampValue' in v) return v.timestampValue;
+    if ('arrayValue' in v) {
+      var values = (v.arrayValue && v.arrayValue.values) || [];
+      return values.map(fsValue);
+    }
+    if ('mapValue' in v) return fsFields((v.mapValue && v.mapValue.fields) || {});
+    return null;
+  }
+  function fsFields(fields){
+    var out = {};
+    Object.keys(fields || {}).forEach(function(k){ out[k] = fsValue(fields[k]); });
+    return out;
+  }
+  function parseCloudDoc(doc){
+    var fields = doc && doc.fields;
+    if (!fields || !Object.keys(fields).length) throw new Error('empty doc');
+    var json = fields.json && fields.json.stringValue;
+    if (json) {
+      try { return JSON.parse(json); } catch (err) { /* structured দিয়ে চেষ্টা */ }
+    }
+    return fsFields(fields);
+  }
   function fetchCloudDoc(name){
     if (!window.fetch) return Promise.reject(new Error('no fetch'));
     return fetch(FIRESTORE_DOC + name, {cache:'no-store'}).then(function(r){
       if (!r.ok) { var e = new Error('http ' + r.status); e.status = r.status; throw e; }
       return r.json();
-    }).then(function(doc){
-      var json = doc && doc.fields && doc.fields.json && doc.fields.json.stringValue;
-      if (!json) throw new Error('empty doc');
-      return JSON.parse(json);
-    });
+    }).then(parseCloudDoc);
   }
   function loadCloudSite(){
     fetchCloudDoc('site').then(function(remote){
