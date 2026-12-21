@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Social Growix — অ্যাডমিন প্যানেল</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04061a; --surface:#0a1230; --surface2:#101a42;
+    --ink:#fff; --muted:#a7b3dd; --line:#1e2a63;
+    --green:#2ee06f; --cyan:#00c2d1; --blue:#2f8bff; --purple:#7b3cff;
+    --grad:linear-gradient(92deg,#2ee06f,#00c2d1 45%,#2f8bff 72%,#7b3cff);
+    --danger:#ff5470; --warn:#ffb020;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(700px 380px at 95% -5%,rgba(0,194,209,.16),transparent 65%),
+               radial-gradient(700px 420px at -10% 30%,rgba(123,60,255,.18),transparent 65%),var(--bg);
+    color:var(--ink); font-family:"Noto Sans Bengali",system-ui,sans-serif;
+    font-size:16px; line-height:1.6; min-height:100vh;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:50;background:rgba(4,6,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .head-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+  .logo-badge{width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:900;color:#04140a;font-size:19px;flex:none}
+  .head-title{flex:1;min-width:0}
+  .head-title b{font-size:18px;display:block;line-height:1.25}
+  .head-title b .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .head-title small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  h1{font-size:24px;margin:20px 0 6px;line-height:1.35}
+  h2{font-size:20px;margin:22px 0 10px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:14px 0}
+  .card.warn{border-color:rgba(255,176,32,.55)}
+  .card.ok{border-color:rgba(46,224,111,.5)}
+  button{font-family:inherit;cursor:pointer}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;
+       border:0;border-radius:14px;background:var(--grad);color:#04140a;font-weight:900;font-size:18px;padding:14px 16px;margin:10px 0}
+  .btn:active{transform:scale(.985)}
+  .btn.secondary{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+  .btn.danger{background:rgba(255,84,112,.14);color:var(--danger);border:1.5px solid rgba(255,84,112,.55)}
+  .btn.small{min-height:48px;font-size:16px;width:auto;padding:10px 18px;margin:0}
+  .btn[disabled]{opacity:.55}
+  .btn-google{background:#fff;color:#1f1f1f}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row .btn{flex:1}
+  label{display:block;font-weight:800;margin:16px 0 6px;font-size:16px}
+  label small{display:block;font-weight:600;color:var(--muted);font-size:13px;margin-top:2px}
+  input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],textarea,select{
+    width:100%;font-family:inherit;font-size:17px;color:var(--ink);
+    background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--green)}
+  textarea{min-height:96px;resize:vertical;line-height:1.6}
+  .divider{display:flex;align-items:center;gap:12px;color:var(--muted);margin:20px 0 4px;font-size:14px}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .cat-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:var(--ink);
+    background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);
+    border-radius:18px;padding:18px 16px;margin:12px 0;min-height:78px}
+  .cat-card:active{transform:scale(.99)}
+  .cat-ic{width:52px;height:52px;border-radius:15px;background:var(--grad);color:#04140a;
+    display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
+  .cat-txt{flex:1;min-width:0}
+  .cat-txt b{font-size:19px;display:block;line-height:1.35}
+  .cat-txt small{color:var(--muted);font-size:14px;display:block}
+  .arr{font-size:24px;color:var(--green);font-weight:900}
+  .pill{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px;
+    color:var(--green);border:1px solid rgba(46,224,111,.5);background:rgba(46,224,111,.1)}
+  .pill.out{color:var(--danger);border-color:rgba(255,84,112,.5);background:rgba(255,84,112,.1)}
+  .pill.warn{color:var(--warn);border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.1)}
+  .svc-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 14px;margin:10px 0;min-height:70px}
+  .svc-row .grow{flex:1;min-width:0}
+  .svc-row b{font-size:17px;display:block;line-height:1.4}
+  .svc-row small{color:var(--muted);font-size:14px}
+  .price{color:var(--green);font-weight:900;font-size:17px;white-space:nowrap}
+  .back{background:none;border:0;color:var(--green);font-weight:900;font-size:17px;padding:14px 0 0;display:flex;gap:6px;align-items:center}
+  .switch-row{display:flex;align-items:center;gap:14px;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:14px;padding:14px;margin-top:6px}
+  .switch-row .grow{flex:1}
+  .switch-row b{font-size:17px;display:block}
+  .switch-row small{color:var(--muted);font-size:13.5px}
+  .switch{position:relative;width:66px;height:38px;flex:none}
+  .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+  .switch .track{position:absolute;inset:0;border-radius:999px;background:#2a3568;transition:.2s}
+  .switch .track::after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:.2s}
+  .switch input:checked + .track{background:var(--green)}
+  .switch input:checked + .track::after{left:32px}
+  .plan-box{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:6px 14px 16px;margin:14px 0}
+  .plan-head{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .plan-head b{font-size:16px;color:var(--cyan)}
+  .del-plan{background:rgba(255,84,112,.12);color:var(--danger);border:1px solid rgba(255,84,112,.5);
+    border-radius:10px;font-weight:800;font-size:14.5px;padding:8px 14px;min-height:42px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+  .stars{color:var(--warn);font-size:18px;letter-spacing:2px}
+  .review-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+  .muted{color:var(--muted)}
+  .banner{border-radius:16px;padding:15px 16px;margin:16px 0;font-size:15.5px;border:1.5px solid}
+  .banner.warn{background:rgba(255,176,32,.1);border-color:rgba(255,176,32,.55)}
+  .banner.err{background:rgba(255,84,112,.1);border-color:rgba(255,84,112,.55)}
+  .banner.ok{background:rgba(46,224,111,.1);border-color:rgba(46,224,111,.5)}
+  #toast{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:200;
+    max-width:640px;margin:0 auto;background:#0d2b18;border:1.5px solid var(--green);color:#eafff1;
+    border-radius:16px;padding:16px 18px;font-size:16.5px;font-weight:700;display:none;
+    box-shadow:0 14px 40px rgba(0,0,0,.55)}
+  #toast.err{background:#33101a;border-color:var(--danger);color:#ffe9ee}
+  #toast.show{display:block;animation:toastIn .25s ease both}
+  @keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  #modal{position:fixed;inset:0;z-index:300;background:rgba(2,3,14,.78);display:none;place-items:end center;padding:14px}
+  #modal.show{display:grid}
+  .modal-box{background:var(--surface2);border:1.5px solid var(--line);border-radius:20px;padding:22px 18px;width:100%;max-width:560px}
+  .modal-box h3{margin:0 0 8px;font-size:20px}
+  .modal-box p{color:var(--muted);margin:0 0 8px}
+  .spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--green);
+    animation:sp 0.8s linear infinite;margin:44px auto 14px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .center{text-align:center}
+  .logout{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;
+    font-weight:800;font-size:15px;padding:10px 16px;min-height:46px;flex:none}
+  .hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-in">
+    <div class="logo-badge">S</div>
+    <div class="head-title">
+      <b>Social <span class="grad">Growix</span> অ্যাডমিন</b>
+      <small id="headSub">লোড হচ্ছে…</small>
+    </div>
+    <button class="logout" id="logoutBtn" style="display:none">বের হোন</button>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <div class="spin"></div>
+  <p class="center muted">একটু অপেক্ষা করুন…</p>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+'use strict';
+/* ===== Social Growix অ্যাডমিন প্যানেল =====
+   ডেটা থাকে Firestore-এ: sgx/site (পুরো সাইট), sgx/reviews (অনুমোদিত রিভিউ),
+   sgxReviewInbox (কাস্টমারের নতুন রিভিউ, অনুমোদনের অপেক্ষায়)।
+   লিখতে পারেন শুধু বসের দুই ইমেইল — নিয়ম Firestore rules-এ বাঁধা। */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBmFoZJmuNmxUOoNlFF7mNxMwaodCb0t3k",
+  authDomain: "ameenghar-84bdb.firebaseapp.com",
+  projectId: "ameenghar-84bdb",
+  storageBucket: "ameenghar-84bdb.firebasestorage.app",
+  messagingSenderId: "775328294918",
+  appId: "1:775328294918:web:09d4b96b1805f634adbb87",
+  measurementId: "G-R5MGWLG6Z8"
+};
+var ADMIN_EMAILS = ['safwanislam2805@gmail.com', 'smss7931@gmail.com'];
+var WA_PRICE = 'দাম WhatsApp-এ';
+/* প্রথমবার সেটআপের জন্য বর্তমান সাইটের হুবহু ডেটা (seed.json) */
+var SEED = {"version":1,"categories":[{"id":"main","icon":"crown","label":"Main Service","nameBn":"মূল সার্ভিস","nameEn":"Main Services","descBn":"দোকান ও ব্যবসার মূল কাজ — ওয়েবসাইট বানানো, Google Map-এ দোকান তোলা, পেজ-চ্যানেল সেটআপ, পেজ/আইডির সমস্যা ঠিক করা আর WhatsApp AI অটো-রিপ্লাই।","descEn":"Core work for shops and business — websites, Google Map listing, page/channel setup, page/ID problem fixing and WhatsApp AI auto-reply."},{"id":"social","icon":"people","label":"Social Media","nameBn":"সোশ্যাল মিডিয়া সার্ভিস","nameEn":"Social Media Services","descBn":"Facebook, YouTube, Instagram, TikTok, Telegram ও X — Followers, Views, Likes আর Watch Time প্যাকেজ। দাম প্রতি ১,০০০ হিসেবে, Watch Time প্যাকেজ অনুযায়ী। শুধু লিংক লাগবে, পাসওয়ার্ড নয়।","descEn":"Facebook, YouTube, Instagram, TikTok, Telegram and X — followers, views, likes and watch time. Prices per 1,000; watch time by package. Link only, no password."},{"id":"page-channel","icon":"shield","label":"Page & Channel","nameBn":"পেজ ও চ্যানেল সার্ভিস","nameEn":"Page & Channel Services","descBn":"তৈরি Facebook Page, হারানো ID/Page/Channel ফিরে পাওয়ার চেষ্টা (Recovery) আর Monetization চালুতে সাহায্য। পাসওয়ার্ড কখনো লাগে না, কাজ না হলে টাকা ফেরত।","descEn":"Ready-made pages, ID/page/channel recovery and monetization help. No password ever needed, refund if the work fails."},{"id":"ai-tools","icon":"spark","label":"AI Tools","nameBn":"AI Tools — প্রিমিয়াম সাবস্ক্রিপশন","nameEn":"AI Tools — Premium Subscriptions","descBn":"ChatGPT, Gemini, Claude, Veo-সহ সব জনপ্রিয় AI টুলের প্রিমিয়াম প্যাকেজ অফার দামে। কার্ডে Offer Price, View Plans-এ সব প্যাকেজ।","descEn":"Premium packages for ChatGPT, Gemini, Claude, Veo and other popular AI tools at offer prices."},{"id":"editing","icon":"play","label":"Editing & Design","nameBn":"এডিটিং ও ডিজাইন","nameEn":"Editing & Design","descBn":"ভিডিও এডিটিং আর পোস্টার-ডিজাইনের প্রিমিয়াম টুল — CapCut Pro, Canva Pro ও Adobe Creative Cloud অফার দামে।","descEn":"Premium tools for video editing and design — CapCut Pro, Canva Pro and Adobe Creative Cloud."},{"id":"streaming","icon":"tv","label":"Streaming","nameBn":"Streaming — বিনোদন","nameEn":"Streaming — Entertainment","descBn":"বিজ্ঞাপন ছাড়া ভিডিও, সিনেমা আর গান — YouTube Premium, Netflix 4K ও Spotify Premium অফার দামে।","descEn":"Ad-free video, movies and music — YouTube Premium, Netflix 4K and Spotify Premium."},{"id":"productivity","icon":"briefcase","label":"Productivity","nameBn":"Productivity — কাজ ও পড়াশোনা","nameEn":"Productivity — Work & Study","descBn":"কাজ, পড়াশোনা আর ইন্টারনেট নিরাপত্তার প্রিমিয়াম অ্যাপ — Google One, Zoom, Microsoft 365, Coursera ও VPN।","descEn":"Premium apps for work, study and internet security — Google One, Zoom, Microsoft 365, Coursera and VPN."}],"services":[{"uid":"s1","catId":"main","name":"Website Design","desc":"দোকান, ব্যবসা বা নিজের কাজের জন্য সুন্দর ও মোবাইল-বান্ধব ওয়েবসাইট বানিয়ে দেওয়া হয়। প্যাকেজ অনুযায়ী পেজ ও সুবিধা বাড়ে, আর প্রথম বছর ডোমেইন ও হোস্টিং সম্পূর্ণ ফ্রি।","points":["মোবাইল ও কম্পিউটার দুটোতেই সুন্দর চলবে","সার্ভিস/পণ্যের কার্ড ও WhatsApp অর্ডার বাটন","প্রথম বছর ডোমেইন + হোস্টিং ফ্রি","পরে চাইলে মাসিক রক্ষণাবেক্ষণের ব্যবস্থা"],"badge":"HOT","offer":"৳10,000","official":"৳15,000","stock":true,"poster":"card-01","logo":"","icon":"globe","plans":[{"t":"Basic প্যাকেজ","p":10000,"old":15000,"note":"প্রথম বছর ডোমেইন+হোস্টিং ফ্রি"},{"t":"Standard প্যাকেজ","p":20000,"old":30000,"note":"প্রথম বছর ডোমেইন+হোস্টিং ফ্রি"},{"t":"Premium প্যাকেজ","p":35000,"old":50000,"note":"প্রথম বছর ডোমেইন+হোস্টিং ফ্রি"},{"t":"রক্ষণাবেক্ষণ (মাসিক)","p":1500,"old":null,"note":"প্রতি মাসে"}]},{"uid":"s2","catId":"main","name":"Google Business Profile","desc":"Google Map ও Google সার্চে আপনার দোকান যেন কাস্টমার সহজে খুঁজে পায়, সেই প্রোফাইল খুলে সুন্দর করে সাজিয়ে দেওয়া হয়। দোকানের নাম, ঠিকানা, সময়, ছবি ও ফোন নম্বর ঠিকমতো বসানো হয়।","points":["Google Map-এ দোকানের সঠিক অবস্থান","ফোন ও WhatsApp নম্বর যোগ করা","খোলা-বন্ধের সময় ও ছবি সাজানো","কাস্টমার রিভিউ দেওয়ার ব্যবস্থা"],"badge":"POPULAR","offer":"৳2,500","official":"৳4,500","stock":true,"poster":"card-02","logo":"googlemaps","icon":"","plans":[{"t":"Basic সেটআপ","p":2500,"old":4500,"note":"এরপর মাসিক ৳2,000/মাস"},{"t":"Standard সেটআপ","p":3000,"old":5000,"note":"এরপর মাসিক ৳3,500/মাস"},{"t":"Premium সেটআপ","p":5000,"old":8000,"note":"এরপর মাসিক ৳5,000/মাস"}]},{"uid":"s4","catId":"main","name":"Facebook Page Setup","desc":"ব্যবসা, দোকান বা নিজের কাজের জন্য Facebook Page খুলে লোগো, কভার, About, বাটন ও দরকারি সেটিংসসহ সাজিয়ে দেওয়া হয়।","points":["পেজ খোলা ও সঠিক ক্যাটাগরি","লোগো ও কভার ছবি বসানো","WhatsApp/কল বাটন যোগ করা","About ও ঠিকানা-সময় সাজানো"],"badge":"","offer":"৳3,000","official":"৳4,500","stock":true,"poster":"card-04","logo":"facebook","icon":"","plans":[{"t":"Facebook Page Setup","p":3000,"old":4500,"note":""}]},{"uid":"s3","catId":"main","name":"YouTube Channel Setup","desc":"নতুন YouTube চ্যানেল খুলে নাম, লোগো, ব্যানার, About ও দরকারি সব সেটিংসসহ পুরোপুরি সাজিয়ে দেওয়া হয় — যাতে আপনি সরাসরি ভিডিও দেওয়া শুরু করতে পারেন।","points":["চ্যানেল খোলা ও সঠিক নাম সেটআপ","লোগো ও ব্যানার বসানো","About, লিংক ও ক্যাটাগরি সাজানো","দরকারি সেটিংস ঠিক করে দেওয়া"],"badge":"","offer":"৳5,000","official":"৳7,500","stock":true,"poster":"card-03","logo":"youtube","icon":"","plans":[{"t":"YouTube Channel Setup","p":5000,"old":7500,"note":""}]},{"uid":"s5","catId":"main","name":"পেজ / আইডি সমস্যা ঠিক করা","desc":"পেজে লাল/হলুদ সতর্কবার্তা (Warning), আইডি Disabled/Restricted বা অ্যাড অ্যাকাউন্টে সমস্যা হলে সঠিক নিয়মে সমাধানের চেষ্টা করা হয়। আগে স্ক্রিনশট দেখে সমস্যা বুঝে তারপর দাম জানানো হয়।","points":["পাসওয়ার্ড কখনো লাগবে না","আগে সমস্যা দেখে, তারপর দাম","কাজ না হলে টাকা ফেরত","শেষ সিদ্ধান্ত Facebook-এর হাতে থাকে"],"badge":"HOT","offer":"দাম WhatsApp-এ","official":"","stock":true,"poster":"card-05","logo":"facebook","icon":"","plans":[{"t":"পেজের লাল / হলুদ সতর্কবার্তা","p":null,"old":null,"note":""},{"t":"আইডি সমস্যা (Disabled / Restricted)","p":null,"old":null,"note":""},{"t":"অ্যাড অ্যাকাউন্ট সমস্যা","p":null,"old":null,"note":""}]},{"uid":"s6","catId":"main","name":"WhatsApp AI অটো-রিপ্লাই","desc":"দোকানের WhatsApp-এ কাস্টমার মেসেজ দিলে যেন নিজে নিজেই উত্তর যায়, সেই ব্যবস্থা সেটআপ করে দেওয়া হয়। দাম, ঠিকানা, সময়ের মতো সাধারণ প্রশ্নের উত্তর অটোমেটিক চলে যাবে, দোকান বন্ধ থাকলেও।","points":["স্বাগত বার্তা ও অটো উত্তর সেটআপ","সাধারণ প্রশ্নের তৈরি উত্তর","দোকান বন্ধ থাকলেও উত্তর যাবে","আপনার নিজের নম্বরেই চলবে"],"badge":"POPULAR","offer":"দাম WhatsApp-এ","official":"","stock":true,"poster":"card-06","logo":"whatsapp","icon":"","plans":[{"t":"WhatsApp AI অটো-রিপ্লাই সেটআপ","p":null,"old":null,"note":"দোকান ও ব্যবসার জন্য"}]},{"uid":"s7","catId":"social","name":"Facebook সার্ভিস","desc":"Facebook পেজ বা প্রোফাইলের জন্য Followers, Video Views, Reactions, Comments ও Watch Time প্যাকেজ। দাম প্রতি ১,০০০ হিসেবে, Watch Time প্যাকেজ অনুযায়ী।","points":["শুধু পেজ/ভিডিওর লিংক লাগবে","পাসওয়ার্ড কখনো লাগবে না","তিন ধরনের Followers প্যাকেজ","Monetization ও Ad সার্ভিসও আছে"],"badge":"HOT","offer":"৳150","official":"৳250","stock":true,"poster":"card-07","logo":"facebook","icon":"","plans":[{"t":"Followers প্যাকেজ ১ (প্রতি ১,০০০)","p":150,"old":250,"note":""},{"t":"Followers প্যাকেজ ২ (প্রতি ১,০০০)","p":250,"old":400,"note":""},{"t":"Followers প্যাকেজ ৩ (প্রতি ১,০০০)","p":350,"old":550,"note":""},{"t":"Video Views (প্রতি ১,০০০)","p":99,"old":199,"note":""},{"t":"Reactions (প্রতি ১,০০০)","p":250,"old":400,"note":""},{"t":"Comments (প্রতি ১,০০০)","p":350,"old":550,"note":""},{"t":"Watch Time 60K মিনিট","p":2499,"old":3999,"note":""},{"t":"Monetization সার্ভিস","p":null,"old":null,"note":""},{"t":"Ad সার্ভিস","p":null,"old":null,"note":""}]},{"uid":"s8","catId":"social","name":"YouTube সার্ভিস","desc":"YouTube চ্যানেলের জন্য Subscribers, Views, Likes, Comments ও Watch Time প্যাকেজ। দাম প্রতি ১,০০০ হিসেবে, Watch Time-এর দাম WhatsApp-এ জানুন।","points":["শুধু চ্যানেল/ভিডিওর লিংক লাগবে","পাসওয়ার্ড কখনো লাগবে না","তিন ধরনের Subscribers প্যাকেজ","Monetization সার্ভিসও আছে"],"badge":"POPULAR","offer":"৳3,999","official":"৳5,999","stock":true,"poster":"card-08","logo":"youtube","icon":"","plans":[{"t":"Subscribers প্যাকেজ ১ (প্রতি ১,০০০)","p":3999,"old":5999,"note":""},{"t":"Subscribers প্যাকেজ ২ (প্রতি ১,০০০)","p":4250,"old":6499,"note":""},{"t":"Subscribers প্যাকেজ ৩ (প্রতি ১,০০০)","p":4500,"old":6999,"note":""},{"t":"Views (প্রতি ১,০০০)","p":499,"old":799,"note":""},{"t":"Likes (প্রতি ১,০০০)","p":350,"old":550,"note":""},{"t":"Comments (প্রতি ১,০০০)","p":499,"old":799,"note":""},{"t":"Watch Time 4,000 ঘণ্টা","p":null,"old":null,"note":""},{"t":"Monetization সার্ভিস","p":null,"old":null,"note":""}]},{"uid":"s9","catId":"social","name":"Instagram সার্ভিস","desc":"Instagram অ্যাকাউন্টের জন্য Followers, Reactions, Comments, Video Views ও Reels প্যাকেজ। দাম প্রতি ১,০০০ হিসেবে, Reels-এর দাম WhatsApp-এ জানুন।","points":["শুধু অ্যাকাউন্ট/রিলের লিংক লাগবে","পাসওয়ার্ড কখনো লাগবে না","তিন ধরনের Followers প্যাকেজ","Video Views, Reels ও Comments প্যাকেজ"],"badge":"","offer":"৳450","official":"৳699","stock":true,"poster":"card-09","logo":"instagram","icon":"","plans":[{"t":"Followers প্যাকেজ ১ (প্রতি ১,০০০)","p":450,"old":699,"note":""},{"t":"Followers প্যাকেজ ২ (প্রতি ১,০০০)","p":550,"old":850,"note":""},{"t":"Followers প্যাকেজ ৩ (প্রতি ১,০০০)","p":650,"old":999,"note":""},{"t":"Reactions (প্রতি ১,০০০)","p":250,"old":400,"note":""},{"t":"Comments (প্রতি ১,০০০)","p":350,"old":550,"note":""},{"t":"Video Views (প্রতি ১,০০০)","p":99,"old":199,"note":""},{"t":"Reels","p":null,"old":null,"note":""}]},{"uid":"s10","catId":"social","name":"TikTok সার্ভিস","desc":"TikTok অ্যাকাউন্টের জন্য Followers, Likes, Comments, Views ও Shares প্যাকেজ। দাম প্রতি ১,০০০ হিসেবে, Shares-এর দাম WhatsApp-এ জানুন।","points":["শুধু অ্যাকাউন্ট/ভিডিওর লিংক লাগবে","পাসওয়ার্ড কখনো লাগবে না","তিন ধরনের Followers প্যাকেজ","Views, Shares ও Comments প্যাকেজ"],"badge":"","offer":"৳450","official":"৳699","stock":true,"poster":"card-10","logo":"tiktok","icon":"","plans":[{"t":"Followers প্যাকেজ ১ (প্রতি ১,০০০)","p":450,"old":699,"note":""},{"t":"Followers প্যাকেজ ২ (প্রতি ১,০০০)","p":550,"old":850,"note":""},{"t":"Followers প্যাকেজ ৩ (প্রতি ১,০০০)","p":650,"old":999,"note":""},{"t":"Likes (প্রতি ১,০০০)","p":199,"old":299,"note":""},{"t":"Comments (প্রতি ১,০০০)","p":999,"old":1499,"note":""},{"t":"Views (প্রতি ১,০০০)","p":99,"old":199,"note":""},{"t":"Shares","p":null,"old":null,"note":""}]},{"uid":"s11","catId":"social","name":"Telegram সার্ভিস","desc":"Telegram চ্যানেল বা গ্রুপের জন্য Members, Post Views ও Comments প্যাকেজ। দাম প্রতি ১,০০০ হিসেবে।","points":["শুধু চ্যানেল/গ্রুপের লিংক লাগবে","পাসওয়ার্ড কখনো লাগবে না","তিন ধরনের Members প্যাকেজ","Channel Subscribers সার্ভিসও আছে"],"badge":"","offer":"৳150","official":"৳250","stock":true,"poster":"card-11","logo":"","icon":"telegram","plans":[{"t":"Members প্যাকেজ ১ (প্রতি ১,০০০)","p":150,"old":250,"note":""},{"t":"Members প্যাকেজ ২ (প্রতি ১,০০০)","p":250,"old":400,"note":""},{"t":"Members প্যাকেজ ৩ (প্রতি ১,০০০)","p":350,"old":550,"note":""},{"t":"Post Views (প্রতি ১,০০০)","p":299,"old":499,"note":""},{"t":"Comments (প্রতি ১,০০০)","p":499,"old":799,"note":""},{"t":"Channel Subscribers","p":null,"old":null,"note":""}]},{"uid":"s12","catId":"social","name":"X (Twitter) সার্ভিস","desc":"X (আগের Twitter) অ্যাকাউন্টের জন্য সার্ভিস। আপনার কী লাগবে WhatsApp-এ জানালে প্যাকেজ ও দাম বলে দেওয়া হবে।","points":["শুধু অ্যাকাউন্টের লিংক লাগবে","পাসওয়ার্ড কখনো লাগবে না","দাম WhatsApp-এ জানুন"],"badge":"","offer":"দাম WhatsApp-এ","official":"","stock":true,"poster":"card-12","logo":"","icon":"x","plans":[{"t":"X (Twitter) সার্ভিস","p":null,"old":null,"note":""}]},{"uid":"s13","catId":"social","name":"Digital Marketing","desc":"Facebook মার্কেটিংসহ আপনার ব্যবসা ও পণ্যের প্রচারের কাজ। আপনার ব্যবসা বুঝে প্যাকেজ সাজিয়ে দেওয়া হয়, দাম WhatsApp-এ আলোচনা করে ঠিক হয়।","points":["ব্যবসা বুঝে প্রচারের পরিকল্পনা","Facebook পেজ প্রচার ও গ্রোথ","দাম আলোচনা করে ঠিক হয়"],"badge":"POPULAR","offer":"দাম WhatsApp-এ","official":"","stock":true,"poster":"card-13","logo":"","icon":"chart","plans":[{"t":"Facebook মার্কেটিং","p":null,"old":null,"note":""},{"t":"Digital Marketing প্যাকেজ","p":null,"old":null,"note":""}]},{"uid":"s14","catId":"page-channel","name":"Ready-made Page বিক্রি","desc":"তৈরি Facebook Page কিনতে চাইলে WhatsApp-এ জানুন। কোন ধরনের পেজ লাগবে বললে, থাকা পেজগুলো ও দাম জানিয়ে দেওয়া হবে।","points":["পেজের ধরন অনুযায়ী দাম","কেনার আগে পেজ দেখে নিতে পারবেন","হস্তান্তরের নিয়ম বুঝিয়ে দেওয়া হবে"],"badge":"","offer":"দাম WhatsApp-এ","official":"","stock":true,"poster":"card-14","logo":"","icon":"page","plans":[{"t":"Ready-made Facebook Page","p":null,"old":null,"note":""}]},{"uid":"s15","catId":"page-channel","name":"Facebook ID Recovery","desc":"হারানো বা বন্ধ হয়ে যাওয়া Facebook আইডি ফিরে পাওয়ার চেষ্টা সঠিক নিয়মে করা হয়। পাসওয়ার্ড লাগে না — আপনার ফোন থেকেই কাজ হয়, আমরা ধাপে ধাপে গাইড দিই। শেষ সিদ্ধান্ত প্ল্যাটফর্মের হাতে থাকে, কাজ না হলে টাকা ফেরত।","points":["পাসওয়ার্ড কখনো লাগবে না","আপনার ফোন থেকেই ধাপে ধাপে কাজ","কাজ না হলে টাকা ফেরত"],"badge":"HOT","offer":"৳10,000","official":"৳15,000","stock":true,"poster":"card-15","logo":"facebook","icon":"","plans":[{"t":"Facebook ID Recovery","p":10000,"old":15000,"note":""}]},{"uid":"s16","catId":"page-channel","name":"Facebook Page Recovery","desc":"হারানো বা অ্যাক্সেস চলে যাওয়া Facebook Page ফিরে পাওয়ার চেষ্টা সঠিক নিয়মে করা হয়। পাসওয়ার্ড লাগে না — আপনার ফোন থেকেই কাজ হয়, আমরা ধাপে ধাপে গাইড দিই। শেষ সিদ্ধান্ত প্ল্যাটফর্মের হাতে থাকে, কাজ না হলে টাকা ফেরত।","points":["পাসওয়ার্ড কখনো লাগবে না","আপনার ফোন থেকেই ধাপে ধাপে কাজ","কাজ না হলে টাকা ফেরত"],"badge":"","offer":"৳15,000","official":"৳20,000","stock":true,"poster":"card-16","logo":"facebook","icon":"","plans":[{"t":"Facebook Page Recovery","p":15000,"old":20000,"note":""}]},{"uid":"s17","catId":"page-channel","name":"Instagram Account Recovery","desc":"হারানো বা বন্ধ হয়ে যাওয়া Instagram অ্যাকাউন্ট ফিরে পাওয়ার চেষ্টা সঠিক নিয়মে করা হয়। পাসওয়ার্ড লাগে না — আপনার ফোন থেকেই কাজ হয়, আমরা ধাপে ধাপে গাইড দিই। শেষ সিদ্ধান্ত প্ল্যাটফর্মের হাতে থাকে, কাজ না হলে টাকা ফেরত।","points":["পাসওয়ার্ড কখনো লাগবে না","আপনার ফোন থেকেই ধাপে ধাপে কাজ","কাজ না হলে টাকা ফেরত"],"badge":"","offer":"৳10,000","official":"৳15,000","stock":true,"poster":"card-17","logo":"instagram","icon":"","plans":[{"t":"Instagram Account Recovery","p":10000,"old":15000,"note":""}]},{"uid":"s18","catId":"page-channel","name":"YouTube Channel Recovery","desc":"হারানো বা অ্যাক্সেস চলে যাওয়া YouTube চ্যানেল ফিরে পাওয়ার চেষ্টা সঠিক নিয়মে করা হয়। পাসওয়ার্ড লাগে না — আপনার ফোন থেকেই কাজ হয়, আমরা ধাপে ধাপে গাইড দিই। শেষ সিদ্ধান্ত প্ল্যাটফর্মের হাতে থাকে, কাজ না হলে টাকা ফেরত।","points":["পাসওয়ার্ড কখনো লাগবে না","আপনার ফোন থেকেই ধাপে ধাপে কাজ","কাজ না হলে টাকা ফেরত"],"badge":"","offer":"৳20,000","official":"৳25,000","stock":true,"poster":"card-18","logo":"youtube","icon":"","plans":[{"t":"YouTube Channel Recovery","p":20000,"old":25000,"note":""}]},{"uid":"s19","catId":"page-channel","name":"Monetization Support","desc":"Facebook ও YouTube Monetization চালু করার শর্ত পূরণ ও আবেদনের কাজে সাহায্য করা হয়। আগে আপনার পেজ/চ্যানেলের অবস্থা দেখে কী কী লাগবে জানিয়ে দেওয়া হয়।","points":["আগে পেজ/চ্যানেলের অবস্থা যাচাই","শর্ত পূরণে ধাপে ধাপে গাইড","পাসওয়ার্ড কখনো লাগবে না","শেষ সিদ্ধান্ত প্ল্যাটফর্মের হাতে থাকে"],"badge":"POPULAR","offer":"দাম WhatsApp-এ","official":"","stock":true,"poster":"card-19","logo":"","icon":"money","plans":[{"t":"Facebook Monetization Support","p":null,"old":null,"note":""},{"t":"YouTube Monetization Support","p":null,"old":null,"note":""}]},{"uid":"s20","catId":"ai-tools","name":"ChatGPT Plus","desc":"লেখা, পড়াশোনা, ছবি বানানো ও প্রতিদিনের কাজের সাহায্যের জন্য ChatGPT-এর প্রিমিয়াম সংস্করণ। Shared প্যাকেজে খরচ কম, Private প্যাকেজে সুবিধা শুধু আপনার।","points":["১ মাসের প্যাকেজ","Shared ও Private — দুই ধরনেরই আছে","অর্ডারের আগে WhatsApp-এ নিশ্চিত করুন"],"badge":"POPULAR","offer":"৳599","official":"$20/মাস","stock":true,"poster":"card-20","logo":"chatgpt","icon":"","plans":[{"t":"Shared — ১ মাস","p":599,"old":null,"note":""},{"t":"Private — ১ মাস","p":1499,"old":null,"note":""}]},{"uid":"s23","catId":"ai-tools","name":"Gemini Plus","desc":"Google-এর AI Gemini-এর প্রিমিয়াম সংস্করণ Shared প্যাকেজে ৬ মাসের জন্য — লেখা, ছবি ও পড়াশোনার কাজে।","points":["Shared প্যাকেজ — ৬ মাস","Google অ্যাকাউন্টে ব্যবহার","অর্ডারের আগে WhatsApp-এ নিশ্চিত করুন"],"badge":"HOT","offer":"৳650","official":"$30/মাস","stock":true,"poster":"card-23","logo":"gemini","icon":"","plans":[{"t":"Shared — ৬ মাস","p":650,"old":null,"note":""}]},{"uid":"s21","catId":"ai-tools","name":"Claude Pro","desc":"লম্বা লেখা, কোড ও গভীর বিশ্লেষণের কাজে শক্তিশালী AI — Claude-এর প্রিমিয়াম সংস্করণ, ১ মাসের প্যাকেজে।","points":["১ মাসের প্রিমিয়াম প্যাকেজ","লেখা ও কোডের কাজে সেরা","অর্ডারের আগে WhatsApp-এ নিশ্চিত করুন"],"badge":"","offer":"৳2,799","official":"$20/মাস","stock":true,"poster":"card-21","logo":"claude","icon":"","plans":[{"t":"Claude Pro — ১ মাস","p":2799,"old":null,"note":""}]},{"uid":"s26","catId":"ai-tools","name":"Veo 3 Ultra","desc":"লেখা দিলেই ভিডিও বানিয়ে দেয় এমন AI Veo 3 Ultra-এর ক্রেডিট প্যাকেজ। যত বেশি ক্রেডিট, তত বেশি ভিডিও।","points":["চার ধরনের ক্রেডিট প্যাকেজ","লেখা থেকে ভিডিও বানানো যায়","অর্ডারের আগে WhatsApp-এ নিশ্চিত করুন"],"badge":"HOT","offer":"৳500","official":"$99.99/মাস","stock":true,"poster":"card-26","logo":"veo","icon":"","plans":[{"t":"10K ক্রেডিট","p":500,"old":null,"note":""},{"t":"25K ক্রেডিট","p":600,"old":null,"note":""},{"t":"50K ক্রেডিট","p":999,"old":null,"note":""},{"t":"100K ক্রেডিট","p":1500,"old":null,"note":""}]},{"uid":"s25","catId":"ai-tools","name":"Grok Premium","desc":"X-এর AI Grok-এর প্রিমিয়াম প্যাকেজ। Premium ও Plus — দুই ধরনের প্যাকেজই ১ মাসের জন্য।","points":["১ মাসের প্যাকেজ","Premium ও Plus দুটোই আছে","অর্ডারের আগে WhatsApp-এ নিশ্চিত করুন"],"badge":"","offer":"৳999","official":"$30/মাস","stock":true,"poster":"card-25","logo":"grok","icon":"","plans":[{"t":"Grok Plus — ১ মাস","p":999,"old":null,"note":""},{"t":"Grok Premium — ১ মাস","p":2199,"old":null,"note":""}]},{"uid":"s24","catId":"ai-tools","name":"HeyGen AI","desc":"AI দিয়ে মানুষের মতো অ্যাভাটার ভিডিও বানানোর টুল HeyGen-এর প্রিমিয়াম, ১ মাসের প্যাকেজে। প্রচার ও উপস্থাপনার ভিডিওর জন্য উপযোগী।","points":["১ মাসের প্রিমিয়াম প্যাকেজ","AI অ্যাভাটার ভিডিও বানানো যায়","অর্ডারের আগে WhatsApp-এ নিশ্চিত করুন"],"badge":"","offer":"৳1,999","official":"$29/মাস","stock":true,"poster":"card-24","logo":"heygen","icon":"","plans":[{"t":"HeyGen AI — ১ মাস","p":1999,"old":null,"note":""}]},{"uid":"s27","catId":"ai-tools","name":"ElevenLabs","desc":"লেখা থেকে মানুষের মতো স্বাভাবিক ভয়েস বানানোর টুল ElevenLabs-এর ক্রেডিট প্যাকেজ — ভিডিওর ভয়েসওভারের জন্য।","points":["40,000 ক্রেডিটের প্যাকেজ","বাংলা-ইংরেজি ভয়েস বানানো যায়","অর্ডারের আগে WhatsApp-এ নিশ্চিত করুন"],"badge":"","offer":"৳600","official":"$22/মাস","stock":true,"poster":"card-27","logo":"elevenlabs","icon":"","plans":[{"t":"40,000 ক্রেডিট","p":600,"old":null,"note":""}]},{"uid":"s22","catId":"ai-tools","name":"Meta Muse","desc":"Meta Muse ব্যবহারের টোকেন প্যাকেজ। যত বেশি টোকেন, তত বেশি ব্যবহার — নিজের প্রয়োজন অনুযায়ী প্যাকেজ বেছে নিন।","points":["চার ধরনের টোকেন প্যাকেজ","ছোট প্যাকেজ থেকে শুরু করা যায়","অর্ডারের আগে WhatsApp-এ নিশ্চিত করুন"],"badge":"HOT","offer":"৳60","official":"$20/মাস","stock":true,"poster":"card-22","logo":"","icon":"spark","plans":[{"t":"1B টোকেন","p":60,"old":null,"note":""},{"t":"10B টোকেন","p":150,"old":null,"note":""},{"t":"21B টোকেন","p":250,"old":null,"note":""},{"t":"31B টোকেন","p":400,"old":null,"note":""}]},{"uid":"s28","catId":"editing","name":"CapCut Pro","desc":"ভিডিও এডিটিংয়ের জনপ্রিয় অ্যাপ CapCut-এর প্রিমিয়াম সংস্করণ — সব প্রিমিয়াম ইফেক্ট, ফিল্টার ও ফিচার খোলা। Shared ও Private দুই প্যাকেজই আছে।","points":["১ মাসের প্যাকেজ","Shared ও Private দুটোই আছে","সব প্রিমিয়াম ফিচার খোলা"],"badge":"POPULAR","offer":"৳299","official":"$19.99/মাস","stock":true,"poster":"card-28","logo":"capcut","icon":"","plans":[{"t":"Shared — ১ মাস","p":299,"old":null,"note":""},{"t":"Private — ১ মাস","p":599,"old":null,"note":""}]},{"uid":"s29","catId":"editing","name":"Canva Pro","desc":"পোস্টার, ব্যানার ও সোশ্যাল মিডিয়া ডিজাইনের জন্য Canva Pro পুরো ১ বছরের প্যাকেজে — প্রিমিয়াম টেমপ্লেট ও ছবিসহ।","points":["পুরো ১ বছরের প্যাকেজ","প্রিমিয়াম টেমপ্লেট ও ছবি খোলা","পোস্টার-ব্যানার বানানো সহজ"],"badge":"HOT","offer":"৳100","official":"$144/মাস","stock":true,"poster":"card-29","logo":"canva","icon":"","plans":[{"t":"Canva Pro — ১ বছর","p":100,"old":null,"note":""}]},{"uid":"s30","catId":"editing","name":"Adobe Creative Cloud","desc":"Photoshop, Premiere Pro-সহ Adobe-এর প্রফেশনাল ডিজাইন ও এডিটিং সফটওয়্যারের প্রিমিয়াম প্যাকেজ। দাম ও মেয়াদ WhatsApp-এ জানুন।","points":["Photoshop ও Premiere Pro-সহ","প্রফেশনাল কাজের জন্য","দাম WhatsApp-এ জানুন"],"badge":"HOT","offer":"দাম WhatsApp-এ","official":"$69.99/মাস","stock":true,"poster":"card-30","logo":"adobe","icon":"","plans":[{"t":"Adobe Creative Cloud","p":null,"old":null,"note":""}]},{"uid":"s31","catId":"streaming","name":"YouTube Premium","desc":"বিজ্ঞাপন ছাড়া YouTube ভিডিও, ব্যাকগ্রাউন্ডে চালানো ও ডাউনলোডের সুবিধাসহ YouTube Premium সাবস্ক্রিপশন। দাম WhatsApp-এ জানুন।","points":["বিজ্ঞাপন ছাড়া ভিডিও","ব্যাকগ্রাউন্ডে ভিডিও চলবে","দাম WhatsApp-এ জানুন"],"badge":"HOT","offer":"দাম WhatsApp-এ","official":"$15.99/মাস","stock":true,"poster":"card-31","logo":"youtube","icon":"","plans":[{"t":"YouTube Premium","p":null,"old":null,"note":""}]},{"uid":"s32","catId":"streaming","name":"Netflix 4K","desc":"সিনেমা ও সিরিজ দেখার জন্য Netflix-এর 4K প্রিমিয়াম প্ল্যান, ১ মাসের প্যাকেজে। দুই ধরনের প্ল্যান থেকে বেছে নিন।","points":["4K মানের ভিডিও","১ মাসের প্যাকেজ","দুই ধরনের প্ল্যান আছে"],"badge":"POPULAR","offer":"৳599","official":"$26.99/মাস","stock":true,"poster":"card-32","logo":"netflix","icon":"","plans":[{"t":"Netflix 4K প্ল্যান ১ — ১ মাস","p":599,"old":null,"note":""},{"t":"Netflix 4K প্ল্যান ২ — ১ মাস","p":1299,"old":null,"note":""}]},{"uid":"s33","catId":"streaming","name":"Spotify Premium","desc":"বিজ্ঞাপন ছাড়া গান শোনা ও ডাউনলোডের সুবিধাসহ Spotify Premium সাবস্ক্রিপশন। দাম WhatsApp-এ জানুন।","points":["বিজ্ঞাপন ছাড়া গান","গান ডাউনলোড করা যায়","দাম WhatsApp-এ জানুন"],"badge":"","offer":"দাম WhatsApp-এ","official":"$12.99/মাস","stock":true,"poster":"card-33","logo":"spotify","icon":"","plans":[{"t":"Spotify Premium","p":null,"old":null,"note":""}]},{"uid":"s34","catId":"productivity","name":"Google One 5TB","desc":"ছবি, ভিডিও ও ফাইল রাখার জন্য Google One-এর 5TB বড় স্টোরেজ, Shared প্যাকেজে ৬ মাসের জন্য।","points":["5TB স্টোরেজ জায়গা","Shared প্যাকেজ — ৬ মাস","ছবি-ভিডিও নিরাপদে রাখা যায়"],"badge":"","offer":"৳650","official":"$30/মাস","stock":true,"poster":"card-34","logo":"googleone","icon":"","plans":[{"t":"Shared — ৬ মাস","p":650,"old":null,"note":""}]},{"uid":"s35","catId":"productivity","name":"Zoom Pro","desc":"লম্বা সময়ের অনলাইন মিটিং ও ক্লাসের জন্য Zoom Pro, ১ মাসের প্যাকেজে।","points":["১ মাসের প্রিমিয়াম প্যাকেজ","লম্বা মিটিং করা যায়","ক্লাস ও অফিসের কাজে উপযোগী"],"badge":"","offer":"৳599","official":"$16.99/মাস","stock":true,"poster":"card-35","logo":"zoom","icon":"","plans":[{"t":"Zoom Pro — ১ মাস","p":599,"old":null,"note":""}]},{"uid":"s36","catId":"productivity","name":"Microsoft 365","desc":"Word, Excel ও PowerPoint-সহ Microsoft 365 পুরো ১ বছরের প্যাকেজে — অফিস ও পড়াশোনার কাজের জন্য।","points":["পুরো ১ বছরের প্যাকেজ","Word, Excel, PowerPoint-সহ","অফিস ও পড়াশোনার কাজে"],"badge":"POPULAR","offer":"৳299","official":"$99.99/বছর","stock":true,"poster":"card-36","logo":"microsoft","icon":"","plans":[{"t":"Microsoft 365 — ১ বছর","p":299,"old":null,"note":""}]},{"uid":"s37","catId":"productivity","name":"Coursera Plus","desc":"বিশ্বের নামকরা বিশ্ববিদ্যালয়ের অনলাইন কোর্স শেখার জন্য Coursera Plus সাবস্ক্রিপশন। দাম WhatsApp-এ জানুন।","points":["অনেক কোর্স একসাথে শেখা যায়","সার্টিফিকেটের ব্যবস্থা আছে","দাম WhatsApp-এ জানুন"],"badge":"","offer":"দাম WhatsApp-এ","official":"$59/মাস","stock":true,"poster":"card-37","logo":"coursera","icon":"","plans":[{"t":"Coursera Plus","p":null,"old":null,"note":""}]},{"uid":"s38","catId":"productivity","name":"VPN Premium","desc":"ইন্টারনেটে নিরাপদে থাকা ও অন্য দেশের সার্ভার ব্যবহারের জন্য VPN Premium, ১ মাসের প্যাকেজে।","points":["১ মাসের প্যাকেজ","নিরাপদ ইন্টারনেট ব্যবহার","অন্য দেশের সার্ভার বেছে নেওয়া যায়"],"badge":"","offer":"৳250","official":"","stock":true,"poster":"card-38","logo":"","icon":"vpn","plans":[{"t":"VPN Premium — ১ মাস","p":250,"old":null,"note":""}]},{"uid":"s39","catId":"productivity","name":"NordVPN","desc":"নামকরা VPN সার্ভিস NordVPN-এর প্রিমিয়াম — নিরাপদ ইন্টারনেট ও অন্য দেশের সার্ভার। ১ মাস ও ৩ মাসের প্যাকেজ আছে।","points":["১ মাস ও ৩ মাসের প্যাকেজ","নিরাপদ ও দ্রুত সংযোগ","অন্য দেশের সার্ভার বেছে নেওয়া যায়"],"badge":"","offer":"৳250","official":"$14.99/মাস","stock":true,"poster":"card-39","logo":"nordvpn","icon":"","plans":[{"t":"NordVPN — ১ মাস","p":250,"old":null,"note":""},{"t":"NordVPN — ৩ মাস","p":750,"old":null,"note":""}]}],"settings":{"wa":"8801350323800","texts":{"welcomeBn":"স্বাগতম — সব সার্ভিস এক জায়গায়","welcomeEn":"Welcome — all services in one place","slide2SubBn":"সব এক জায়গায় — অর্ডার WhatsApp-এ, পেমেন্ট বিকাশ/নগদে।","slide2SubEn":"All in one place — order on WhatsApp, pay by bKash/Nagad.","orderLineBn":"অর্ডার করতে WhatsApp করুন","orderLineEn":"Order on WhatsApp","heroTitleBn":"প্রিমিয়াম সাবস্ক্রিপশন, ওয়েবসাইট ডিজাইন আর Facebook মার্কেটিং — ","heroTitleGradBn":"সব এক জায়গায়","heroTitleEn":"Premium subscriptions, website design & Facebook marketing — ","heroTitleGradEn":"all in one place","heroSubBn":"পছন্দের কার্ডে View Plans চাপলেই সব প্যাকেজ ও দাম দেখা যাবে। পাসওয়ার্ড লাগে না, বিকাশ/নগদে পেমেন্ট।","heroSubEn":"Tap View Plans on any card to see all packages and prices. No password needed, pay by bKash/Nagad.","helpTitleBn":"কোন প্ল্যানটা নেবেন, বুঝতে পারছেন না?","helpTitleEn":"Need help choosing a plan?","helpDescBn":"সরাসরি WhatsApp-এ মেসেজ পাঠান। সহজ বাংলায় বুঝিয়ে দেওয়া হবে, পাসওয়ার্ড কখনো চাওয়া হবে না।","helpDescEn":"Message us directly on WhatsApp. We explain in simple Bangla and never ask for your password.","footerDescBn":"সোশ্যাল মিডিয়া সার্ভিস ও প্রিমিয়াম সাবস্ক্রিপশন — সব এক জায়গায়। পাসওয়ার্ড ছাড়াই, সহজ বাংলায় সার্ভিস।","footerDescEn":"Social media services and premium subscriptions — all in one place, without passwords.","hoursBn":"সকাল ৯টা – রাত ১০টা (প্রতিদিন)","hoursEn":"9 AM – 10 PM (every day)"},"steps":[{"titleBn":"প্রোডাক্ট বেছে নিন","titleEn":"Choose a product","descBn":"পছন্দের কার্ডে View Plans চাপুন, প্যাকেজগুলো দেখুন।","descEn":"Tap View Plans on the card you like to see packages."},{"titleBn":"অ্যাকাউন্টের ধরন বলুন","titleEn":"Select account type","descBn":"নিজের অ্যাকাউন্টেই চালু হবে, পাসওয়ার্ড লাগবে না।","descEn":"Activated on your own account, no password needed."},{"titleBn":"প্ল্যান বেছে নিন","titleEn":"Select an available plan","descBn":"প্যাকেজের পাশে অর্ডার বাটনে চাপ দিন।","descEn":"Tap the order button beside the package."},{"titleBn":"WhatsApp-এ অর্ডার করুন","titleEn":"Checkout or WhatsApp","descBn":"তৈরি মেসেজটা পাঠিয়ে দিলেই হবে।","descEn":"Just send the ready-made message."},{"titleBn":"পেমেন্ট করুন","titleEn":"Submit payment details","descBn":"বিকাশ / নগদ / রকেটে পেমেন্ট, তারপর সার্ভিস চালু।","descEn":"Pay by bKash / Nagad / Rocket, then service starts."}],"faq":[{"qBn":"আমার পাসওয়ার্ড কি দিতে হবে?","qEn":"Do I need to give my password?","aBn":"না, কখনোই না। সাবস্ক্রিপশন আপনার নিজের অ্যাকাউন্টেই চালু হয়, আর সমস্যার কাজ আপনার ফোন থেকেই হয় — আমরা ধাপে ধাপে গাইড দিই। কেউ পাসওয়ার্ড চাইলে সাবধান, সেটা প্রতারণা হতে পারে।","aEn":"No, never. Subscriptions are activated on your own account, and problem-fixing happens from your phone with our step-by-step guide. If anyone asks for your password, be careful — it may be a scam."},{"qBn":"অর্ডার কীভাবে করবো?","qEn":"How do I order?","aBn":"যে আইটেমটা লাগবে তার কার্ডে View Plans বাটনে চাপ দিন — সব প্যাকেজ ও দাম দেখা যাবে। পছন্দের প্যাকেজের পাশে অর্ডার বাটনে চাপলেই WhatsApp-এ আইটেমের নামসহ মেসেজ তৈরি থাকবে, পাঠিয়ে দিলেই অর্ডার শুরু।","aEn":"Tap View Plans on the card you want to see all packages and prices. Tap the order button beside your package and a WhatsApp message with the item name will be ready — just send it."},{"qBn":"পেমেন্ট কীভাবে করবো?","qEn":"How do I pay?","aBn":"বিকাশ, নগদ বা রকেটে পেমেন্ট করা যায়। নম্বর WhatsApp-এ অর্ডারের সময় জানিয়ে দেওয়া হবে।","aEn":"You can pay by bKash, Nagad or Rocket. The number is shared on WhatsApp during your order."},{"qBn":"সমাধান না হলে কী হবে?","qEn":"What if the problem is not solved?","aBn":"কাজ না হলে টাকা ফেরত দেওয়া হয়। তবে মনে রাখবেন, পেজ-আইডির শেষ সিদ্ধান্ত Facebook-এর হাতে থাকে — আমরা সঠিক নিয়মে পুরো চেষ্টা করি, মিথ্যা গ্যারান্টি দিই না।","aEn":"If the work fails, your money is refunded. Note that the final decision on page/ID issues rests with Facebook — we try properly and never give false guarantees."},{"qBn":"কখন যোগাযোগ করতে পারবো?","qEn":"When can I contact you?","aBn":"প্রতিদিন সকাল ৯টা থেকে রাত ১০টা পর্যন্ত WhatsApp-এ মেসেজ পাঠাতে পারবেন। মেসেজ পাঠিয়ে রাখলে সময়মতো উত্তর পাবেন।","aEn":"Every day from 9 AM to 10 PM on WhatsApp. Leave a message and you will get a reply in time."}]}};
+
+firebase.initializeApp(FIREBASE_CONFIG);
+var auth = firebase.auth();
+var db = firebase.firestore();
+
+var user = null;
+var DATA = null;          /* sgx/site-এর ডেটা */
+var docExists = false;    /* sgx/site আছে কিনা */
+var approvedReviews = []; /* sgx/reviews items */
+var inboxReviews = [];    /* sgxReviewInbox (অপেক্ষমাণ) */
+var inboxError = '';
+var view = { name: 'loading' };
+var busy = false;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function isAdmin(){
+  return !!(user && user.email && ADMIN_EMAILS.indexOf(user.email.toLowerCase()) >= 0);
+}
+function canWrite(){ return isAdmin() && user.emailVerified; }
+
+var toastTimer = null;
+function toast(msg, isErr){
+  var t = $('toast');
+  t.textContent = msg;
+  t.className = 'show' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.className = ''; }, isErr ? 6500 : 4200);
+}
+function confirmModal(title, body, yesText){
+  return new Promise(function(resolve){
+    var m = $('modal');
+    m.innerHTML = '<div class="modal-box"><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p>'
+      + '<button class="btn danger" id="mYes">' + esc(yesText || 'হ্যাঁ, নিশ্চিত') + '</button>'
+      + '<button class="btn secondary" id="mNo">না, থাক</button></div>';
+    m.className = 'show';
+    $('mYes').onclick = function(){ m.className = ''; m.innerHTML = ''; resolve(true); };
+    $('mNo').onclick = function(){ m.className = ''; m.innerHTML = ''; resolve(false); };
+  });
+}
+function bnError(err){
+  var code = (err && err.code) || '';
+  var map = {
+    'auth/invalid-email': 'ইমেইলটা ঠিকমতো লেখা হয়নি। আবার দেখে লিখুন।',
+    'auth/user-not-found': 'এই ইমেইলে কোনো অ্যাকাউন্ট নেই। নিচে "নতুন অ্যাকাউন্ট খুলুন" চাপুন।',
+    'auth/wrong-password': 'পাসওয়ার্ড ভুল হয়েছে। আবার চেষ্টা করুন।',
+    'auth/invalid-credential': 'ইমেইল বা পাসওয়ার্ড ভুল হয়েছে। আবার দেখে লিখুন।',
+    'auth/email-already-in-use': 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। "লগইন করুন" চাপুন।',
+    'auth/weak-password': 'পাসওয়ার্ড খুব ছোট। অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন।',
+    'auth/too-many-requests': 'অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।',
+    'auth/network-request-failed': 'ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। WiFi দেখে আবার চেষ্টা করুন।',
+    'auth/popup-closed-by-user': 'লগইনের জানালা বন্ধ হয়ে গেছে। আবার চেষ্টা করুন।',
+    'auth/unauthorized-domain': 'এই ঠিকানা থেকে Google লগইন এখনো চালু হয়নি। Firebase-এ এই ডোমেইন যোগ করতে হবে (DEPLOY.md দেখুন)।',
+    'permission-denied': 'অনুমতি মেলেনি। ইমেইল ভেরিফাই করা আছে কিনা দেখুন, আর Firestore rules ডিপ্লয় হয়েছে কিনা নিশ্চিত করুন।'
+  };
+  if (map[code]) return map[code];
+  return 'কাজটা হয়নি। আবার চেষ্টা করুন। (' + (code || (err && err.message) || 'অজানা সমস্যা') + ')';
+}
+
+/* ===== ডেটা লোড / সেভ ===== */
+function stripMeta(d){
+  var c = clone(d);
+  delete c.updatedAt; delete c.updatedBy;
+  return c;
+}
+function loadAll(){
+  view = { name: 'loading' }; render();
+  var siteP = db.collection('sgx').doc('site').get().then(function(snap){
+    if (snap.exists && snap.data() && Array.isArray(snap.data().services)) {
+      DATA = stripMeta(snap.data());
+      docExists = true;
+    } else {
+      DATA = clone(SEED);
+      docExists = false;
+    }
+  });
+  var revP = db.collection('sgx').doc('reviews').get().then(function(snap){
+    approvedReviews = (snap.exists && Array.isArray(snap.data().items)) ? snap.data().items : [];
+  }).catch(function(){ approvedReviews = []; });
+  var inboxP = db.collection('sgxReviewInbox').get().then(function(qs){
+    inboxReviews = [];
+    qs.forEach(function(doc){
+      var d = doc.data(); d._id = doc.id; inboxReviews.push(d);
+    });
+    inboxError = '';
+  }).catch(function(err){
+    inboxReviews = [];
+    inboxError = bnError(err);
+  });
+  return Promise.all([siteP, revP, inboxP]).then(function(){
+    view = { name: 'home' }; render();
+  }).catch(function(err){
+    DATA = clone(SEED); docExists = false;
+    view = { name: 'home' }; render();
+    toast('সার্ভার থেকে ডেটা আনা যায়নি — ' + bnError(err), true);
+  });
+}
+function guardWrite(){
+  if (!user) { toast('আগে লগইন করুন।', true); return false; }
+  if (!isAdmin()) {
+    toast('এই ইমেইল (' + user.email + ') অ্যাডমিন না। বসের ইমেইল দিয়ে লগইন করুন।', true);
+    return false;
+  }
+  if (!user.emailVerified) {
+    toast('ইমেইল এখনো ভেরিফাই হয়নি। ইমেইলে পাঠানো লিংকে চাপ দিয়ে ভেরিফাই করুন, তারপর সেভ হবে।', true);
+    return false;
+  }
+  return true;
+}
+function saveSite(successMsg){
+  if (!guardWrite() || busy) return Promise.resolve(false);
+  busy = true; renderBusy();
+  var payload = clone(DATA);
+  payload.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+  payload.updatedBy = user.email;
+  return db.collection('sgx').doc('site').set(payload).then(function(){
+    busy = false; docExists = true;
+    toast(successMsg || 'সেভ হয়ে গেছে ✓ সাইটে এখনই দেখা যাবে।');
+    render();
+    return true;
+  }).catch(function(err){
+    busy = false; render();
+    toast('সেভ হয়নি — ' + bnError(err), true);
+    return false;
+  });
+}
+function renderBusy(){
+  document.querySelectorAll('button').forEach(function(b){ b.disabled = true; });
+}
+
+/* ===== লগইন ===== */
+function googleLogin(){
+  var provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  auth.signInWithPopup(provider).catch(function(err){
+    if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request')) {
+      toast('জানালা খুলছে না, অন্যভাবে লগইন হচ্ছে…');
+      return auth.signInWithRedirect(provider);
+    }
+    toast(bnError(err), true);
+  });
+}
+function emailLogin(){
+  var email = $('loginEmail').value.trim();
+  var pass = $('loginPass').value;
+  if (!email || !pass) { toast('ইমেইল আর পাসওয়ার্ড দুটোই লিখুন।', true); return; }
+  auth.signInWithEmailAndPassword(email, pass).catch(function(err){ toast(bnError(err), true); });
+}
+function emailSignup(){
+  var email = $('loginEmail').value.trim();
+  var pass = $('loginPass').value;
+  if (!email || !pass) { toast('ইমেইল আর পাসওয়ার্ড দুটোই লিখুন।', true); return; }
+  if (!isAdminEmail(email)) {
+    toast('শুধু বসের দুই ইমেইল দিয়েই অ্যাডমিন চলবে: ' + ADMIN_EMAILS.join(' অথবা '), true);
+    return;
+  }
+  auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
+    return cred.user.sendEmailVerification().then(function(){
+      toast('অ্যাকাউন্ট খোলা হয়েছে ✓ আপনার ইমেইলে ভেরিফাই লিংক পাঠানো হয়েছে — লিংকে চাপ দিন, তারপর এখানে ফিরে "ভেরিফাই হয়েছে" চাপুন।');
+    });
+  }).catch(function(err){ toast(bnError(err), true); });
+}
+function isAdminEmail(email){
+  return ADMIN_EMAILS.indexOf(String(email || '').trim().toLowerCase()) >= 0;
+}
+function resetPass(){
+  var email = $('loginEmail').value.trim();
+  if (!email) { toast('আগে উপরে আপনার ইমেইলটা লিখুন, তারপর এই বাটন চাপুন।', true); return; }
+  auth.sendPasswordResetEmail(email).then(function(){
+    toast('পাসওয়ার্ড বদলানোর লিংক ইমেইলে পাঠানো হয়েছে ✓');
+  }).catch(function(err){ toast(bnError(err), true); });
+}
+function resendVerify(){
+  if (!user) return;
+  user.sendEmailVerification().then(function(){
+    toast('ভেরিফাই লিংক আবার পাঠানো হয়েছে ✓ ইমেইল (Spam ফোল্ডারসহ) দেখুন।');
+  }).catch(function(err){ toast(bnError(err), true); });
+}
+function checkVerified(){
+  if (!user) return;
+  user.reload().then(function(){
+    user = auth.currentUser;
+    if (user.emailVerified) toast('ইমেইল ভেরিফাই হয়ে গেছে ✓ এখন সব সেভ করা যাবে।');
+    else toast('এখনো ভেরিফাই হয়নি। ইমেইলের লিংকে চাপ দিয়ে আবার এই বাটন চাপুন।', true);
+    render();
+  }).catch(function(err){ toast(bnError(err), true); });
+}
+
+/* ===== ছোট সাহায্যকারী ===== */
+function catById(id){
+  return DATA.categories.filter(function(c){ return c.id === id; })[0] || null;
+}
+function servicesOf(catId){
+  return DATA.services.filter(function(s){ return s.catId === catId; });
+}
+function serviceByUid(uid){
+  return DATA.services.filter(function(s){ return s.uid === uid; })[0] || null;
+}
+function offerToNumber(offer){
+  if (!offer || offer === WA_PRICE) return '';
+  var n = String(offer).replace(/[^0-9]/g, '');
+  return n === '' ? '' : parseInt(n, 10);
+}
+function numberToOffer(v){
+  if (v === '' || v == null || isNaN(v)) return WA_PRICE;
+  return '৳' + Number(v).toLocaleString('en-US');
+}
+function starText(n){
+  var out = '';
+  for (var i = 1; i <= 5; i++) out += i <= n ? '★' : '☆';
+  return out;
+}
+function go(v){ view = v; render(); window.scrollTo(0, 0); }
+
+function bannersHTML(){
+  var h = '';
+  if (user && !isAdmin()) {
+    h += '<div class="banner err"><b>এই ইমেইল অ্যাডমিন না:</b> ' + esc(user.email)
+       + '<br>বসের ইমেইল (' + ADMIN_EMAILS.join(' অথবা ') + ') দিয়ে লগইন করলে তবেই বদলানো যাবে। উপরে "বের হোন" চেপে আবার লগইন করুন।</div>';
+  } else if (user && !user.emailVerified) {
+    h += '<div class="banner warn"><b>ইমেইল ভেরিফাই বাকি আছে</b> (' + esc(user.email) + ')।'
+       + '<br>ভেরিফাই না হলে কিছু সেভ হবে না। ইমেইলে পাঠানো লিংকে চাপ দিন।'
+       + '<div class="row" style="margin-top:10px">'
+       + '<button class="btn small" data-act="checkVerified">ভেরিফাই হয়েছে</button>'
+       + '<button class="btn small secondary" data-act="resendVerify">লিংক আবার পাঠান</button>'
+       + '</div></div>';
+  }
+  if (user && isAdmin() && !docExists) {
+    h += '<div class="banner warn"><b>প্রথমবার সেটআপ বাকি আছে।</b>'
+       + '<br>সাইটের বর্তমান সব ডেটা (৭ ক্যাটাগরি, ৩৯ সার্ভিস, সব দাম) সার্ভারে তোলা হয়নি এখনো। নিচের বাটনে একবার চাপ দিলেই হয়ে যাবে।'
+       + '<button class="btn" data-act="seedSetup">প্রথমবার সেটআপ করুন</button></div>';
+  }
+  return h;
+}
+
+/* ===== ভিউ: লগইন ===== */
+function loginHTML(){
+  return '<h1>আসসালামু আলাইকুম বস 👋</h1>'
+    + '<p class="sub">এটা Social Growix সাইটের অ্যাডমিন প্যানেল। এখান থেকে সার্ভিস, দাম, লেখা — সব বদলাতে পারবেন। বদলালেই সাইটে সাথে সাথে দেখা যাবে।</p>'
+    + '<div class="card">'
+    + '<b style="font-size:18px">সবচেয়ে সহজ উপায়</b>'
+    + '<button class="btn btn-google" data-act="googleLogin">'
+    + '<svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'
+    + ' Google দিয়ে লগইন করুন</button>'
+    + '<p class="hint">বসের Gmail (' + ADMIN_EMAILS.join(' অথবা ') + ') বেছে নিন।</p>'
+    + '<div class="divider">অথবা ইমেইল + পাসওয়ার্ড</div>'
+    + '<label for="loginEmail">ইমেইল</label>'
+    + '<input type="email" id="loginEmail" autocomplete="email" placeholder="যেমন: safwanislam2805@gmail.com">'
+    + '<label for="loginPass">পাসওয়ার্ড</label>'
+    + '<input type="password" id="loginPass" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">'
+    + '<button class="btn" data-act="emailLogin">লগইন করুন</button>'
+    + '<button class="btn secondary" data-act="emailSignup">নতুন অ্যাকাউন্ট খুলুন</button>'
+    + '<button class="btn secondary" data-act="resetPass">পাসওয়ার্ড ভুলে গেছি</button>'
+    + '<p class="hint">নতুন অ্যাকাউন্ট খুললে ইমেইলে ভেরিফাই লিংক যাবে — লিংকে চাপ দিলেই কাজ শেষ।</p>'
+    + '</div>';
+}
+
+/* ===== ভিউ: হোম ===== */
+function homeHTML(){
+  var h = '<h1>কী বদলাতে চান, বস?</h1>'
+    + '<p class="sub">ক্যাটাগরিতে চাপ দিলে তার সার্ভিসগুলো আসবে। সার্ভিসে চাপ দিলে দাম-লেখা বদলানো যাবে।</p>'
+    + bannersHTML()
+    + '<label for="homeSearch">সার্ভিস খুঁজুন</label>'
+    + '<input type="text" id="homeSearch" placeholder="যেমন: ChatGPT, Netflix, Facebook…" value="' + esc(view.q || '') + '">'
+    + '<div id="searchResults">' + searchResultsHTML(view.q || '') + '</div>'
+    + '<h2>ক্যাটাগরি (' + DATA.categories.length + 'টি)</h2>';
+  DATA.categories.forEach(function(cat){
+    var n = servicesOf(cat.id).length;
+    h += '<button class="cat-card" data-act="openCat" data-id="' + esc(cat.id) + '">'
+      + '<span class="cat-ic">' + esc((cat.nameBn || cat.nameEn || '?').trim().charAt(0)) + '</span>'
+      + '<span class="cat-txt"><b>' + esc(cat.nameBn) + '</b>'
+      + '<small>' + esc(cat.nameEn) + ' • ' + n + 'টি সার্ভিস</small></span>'
+      + '<span class="arr">›</span></button>';
+  });
+  h += '<button class="btn secondary" data-act="newCat">＋ নতুন ক্যাটাগরি যোগ করুন</button>'
+    + '<h2>আরো</h2>'
+    + '<button class="cat-card" data-act="openSettings">'
+    + '<span class="cat-ic">⚙</span><span class="cat-txt"><b>সেটিংস</b>'
+    + '<small>WhatsApp নম্বর, সাইটের লেখা, ধাপ ও প্রশ্ন-উত্তর</small></span><span class="arr">›</span></button>'
+    + '<button class="cat-card" data-act="openReviews">'
+    + '<span class="cat-ic">★</span><span class="cat-txt"><b>রিভিউ</b>'
+    + '<small>অনুমোদিত ' + approvedReviews.length + 'টি'
+    + (inboxReviews.length ? ' • <span class="pill warn">নতুন ' + inboxReviews.length + 'টি অপেক্ষায়</span>' : '')
+    + '</small></span><span class="arr">›</span></button>'
+    + '<p class="hint center" style="margin-top:22px">মোট ' + DATA.services.length + 'টি সার্ভিস • সেভ করলেই সাইটে দেখা যাবে</p>';
+  return h;
+}
+function searchResultsHTML(q){
+  q = String(q || '').trim().toLowerCase();
+  if (!q) return '';
+  var hits = DATA.services.filter(function(s){
+    return s.name.toLowerCase().indexOf(q) >= 0;
+  }).slice(0, 12);
+  if (!hits.length) return '<p class="muted" style="margin:12px 0">এই নামে কোনো সার্ভিস পাওয়া যায়নি।</p>';
+  return hits.map(function(s){
+    var cat = catById(s.catId);
+    return '<button class="svc-row" data-act="openSvc" data-id="' + esc(s.uid) + '">'
+      + '<span class="grow"><b>' + esc(s.name) + '</b><small>' + esc(cat ? cat.nameBn : '') + '</small></span>'
+      + '<span class="price">' + esc(s.offer) + '</span><span class="arr">›</span></button>';
+  }).join('');
+}
+
+/* ===== ভিউ: ক্যাটাগরি ===== */
+function categoryHTML(catId){
+  var cat = catById(catId);
+  if (!cat) return homeHTML();
+  var items = servicesOf(catId);
+  var h = '<button class="back" data-act="home">‹ পিছনে</button>'
+    + '<h1>' + esc(cat.nameBn) + '</h1>'
+    + '<p class="sub">' + esc(cat.nameEn) + ' • ' + items.length + 'টি সার্ভিস। যেটা বদলাতে চান, তাতে চাপ দিন।</p>'
+    + bannersHTML();
+  items.forEach(function(s){
+    h += '<button class="svc-row" data-act="openSvc" data-id="' + esc(s.uid) + '">'
+      + '<span class="grow"><b>' + esc(s.name) + '</b>'
+      + '<small>' + (s.stock ? '<span class="pill">In Stock</span>' : '<span class="pill out">Stock নেই</span>')
+      + (s.badge ? ' <span class="pill warn">' + esc(s.badge) + '</span>' : '') + '</small></span>'
+      + '<span class="price">' + esc(s.offer) + '</span><span class="arr">›</span></button>';
+  });
+  if (!items.length) h += '<div class="card center muted">এই ক্যাটাগরিতে এখনো কোনো সার্ভিস নেই।</div>';
+  h += '<button class="btn" data-act="newSvc" data-id="' + esc(cat.id) + '">＋ নতুন সার্ভিস যোগ করুন</button>'
+    + '<button class="btn secondary" data-act="editCat" data-id="' + esc(cat.id) + '">ক্যাটাগরির নাম-লেখা বদলান</button>'
+    + '<button class="btn danger" data-act="delCat" data-id="' + esc(cat.id) + '">এই ক্যাটাগরি মুছে ফেলুন</button>';
+  return h;
+}
+
+
+/* ===== ভিউ: সার্ভিস এডিট ===== */
+var LOGO_OPTIONS = ['', 'adobe','canva','capcut','chatgpt','claude','coursera','elevenlabs','facebook',
+  'gemini','googlemaps','googleone','grok','heygen','instagram','microsoft','netflix','nordvpn',
+  'spotify','tiktok','veo','whatsapp','youtube','zoom'];
+var ICON_OPTIONS = ['', 'globe','shield','chart','telegram','x','page','money','spark','vpn'];
+var CAT_ICON_OPTIONS = ['crown','people','shield','spark','play','tv','briefcase'];
+
+function optionsHTML(list, current, emptyLabel){
+  return list.map(function(v){
+    var label = v === '' ? (emptyLabel || 'নেই') : v;
+    return '<option value="' + esc(v) + '"' + (v === current ? ' selected' : '') + '>' + esc(label) + '</option>';
+  }).join('');
+}
+function planRowHTML(pl, i){
+  return '<div class="plan-box" data-plan-row>'
+    + '<div class="plan-head"><b>প্যাকেজ ' + (i + 1) + '</b>'
+    + '<button type="button" class="del-plan" data-act="delPlan" data-i="' + i + '">মুছুন</button></div>'
+    + '<label>প্যাকেজের নাম</label>'
+    + '<input type="text" data-plan="t" value="' + esc(pl.t) + '" placeholder="যেমন: Shared — ১ মাস">'
+    + '<div class="grid2"><div><label>দাম (টাকা)<small>খালি রাখলে "দাম WhatsApp-এ"</small></label>'
+    + '<input type="number" inputmode="numeric" data-plan="p" value="' + (pl.p == null ? '' : pl.p) + '" placeholder="যেমন: 599"></div>'
+    + '<div><label>আগের দাম (টাকা)<small>কাটা দাম, না থাকলে খালি</small></label>'
+    + '<input type="number" inputmode="numeric" data-plan="old" value="' + (pl.old == null ? '' : pl.old) + '" placeholder="যেমন: 999"></div></div>'
+    + '<label>ছোট নোট<small>না থাকলে খালি রাখুন</small></label>'
+    + '<input type="text" data-plan="note" value="' + esc(pl.note || '') + '" placeholder="যেমন: প্রথম বছর ডোমেইন+হোস্টিং ফ্রি">'
+    + '</div>';
+}
+function readPlansFromForm(){
+  var plans = [];
+  document.querySelectorAll('[data-plan-row]').forEach(function(row){
+    var t = row.querySelector('[data-plan="t"]').value.trim();
+    var p = row.querySelector('[data-plan="p"]').value.trim();
+    var old = row.querySelector('[data-plan="old"]').value.trim();
+    var note = row.querySelector('[data-plan="note"]').value.trim();
+    plans.push({
+      t: t,
+      p: p === '' ? null : Number(p),
+      old: old === '' ? null : Number(old),
+      note: note
+    });
+  });
+  return plans;
+}
+function serviceHTML(uid, draft){
+  var s = draft || serviceByUid(uid);
+  if (!s) return homeHTML();
+  var isNew = !serviceByUid(s.uid);
+  var posterOpts = [''];
+  for (var i = 1; i <= 39; i++) posterOpts.push('card-' + ('0' + i).slice(-2));
+  var h = '<button class="back" data-act="openCat" data-id="' + esc(s.catId) + '">‹ পিছনে</button>'
+    + '<h1>' + (isNew ? 'নতুন সার্ভিস' : esc(s.name)) + '</h1>'
+    + '<p class="sub">বদলে নিচে বড় সবুজ বাটনে সেভ চাপুন। সেভ হলেই সাইটে দেখা যাবে।</p>'
+    + bannersHTML()
+    + '<div class="card">'
+    + '<label for="fName">সার্ভিসের নাম</label>'
+    + '<input type="text" id="fName" value="' + esc(s.name) + '">'
+    + '<label for="fCat">কোন ক্যাটাগরিতে থাকবে</label>'
+    + '<select id="fCat">' + DATA.categories.map(function(c){
+        return '<option value="' + esc(c.id) + '"' + (c.id === s.catId ? ' selected' : '') + '>' + esc(c.nameBn) + '</option>';
+      }).join('') + '</select>'
+    + '<div class="grid2"><div>'
+    + '<label for="fOffer">Offer Price (টাকা)<small>কার্ডে বড় করে দেখায়। খালি রাখলে "দাম WhatsApp-এ"</small></label>'
+    + '<input type="number" inputmode="numeric" id="fOffer" value="' + offerToNumber(s.offer) + '" placeholder="যেমন: 599">'
+    + '</div><div>'
+    + '<label for="fOfficial">Official Price<small>কাটা দাম। যেমন: ৳999 অথবা $20/মাস। না থাকলে খালি</small></label>'
+    + '<input type="text" id="fOfficial" value="' + esc(s.official || '') + '" placeholder="যেমন: ৳999">'
+    + '</div></div>'
+    + '<label for="fBadge">ব্যাজ<small>কার্ডের কোণায় ছোট লেখা</small></label>'
+    + '<select id="fBadge">' + optionsHTML(['', 'HOT', 'POPULAR'], s.badge || '', 'নেই') + '</select>'
+    + '<label>Stock আছে কিনা</label>'
+    + '<div class="switch-row"><span class="grow"><b id="stockLabel">' + (s.stock ? 'In Stock — বিক্রি হচ্ছে' : 'Stock নেই — বিক্রি বন্ধ') + '</b>'
+    + '<small>বন্ধ করলে কার্ডে "এখন Stock নেই" দেখাবে, অর্ডার বাটন বন্ধ থাকবে।</small></span>'
+    + '<span class="switch"><input type="checkbox" id="fStock"' + (s.stock ? ' checked' : '') + '><span class="track"></span></span></div>'
+    + '<label for="fDesc">বিবরণ<small>কার্ডে ও প্যাকেজের উপরে দেখায়</small></label>'
+    + '<textarea id="fDesc">' + esc(s.desc || '') + '</textarea>'
+    + '<label for="fPoints">কী কী পাবেন<small>প্রতি লাইনে একটা করে লিখুন</small></label>'
+    + '<textarea id="fPoints">' + esc((s.points || []).join('\n')) + '</textarea>'
+    + '</div>'
+    + '<h2>প্যাকেজ ও দাম (View Plans)</h2>'
+    + '<div id="planRows">' + (s.plans || []).map(planRowHTML).join('') + '</div>'
+    + '<button class="btn secondary" data-act="addPlan">＋ আরেকটা প্যাকেজ যোগ করুন</button>'
+    + '<div class="card"><b style="font-size:17px">ছবি ও লোগো</b>'
+    + '<label for="fPoster">পোস্টার ছবি<small>নতুন সার্ভিসে পোস্টার না থাকলে "নেই" রাখুন — নামসহ কার্ড দেখাবে</small></label>'
+    + '<select id="fPoster">' + optionsHTML(posterOpts, s.poster || '', 'নেই (নামের কার্ড)') + '</select>'
+    + '<label for="fLogo">লোগো</label>'
+    + '<select id="fLogo">' + optionsHTML(LOGO_OPTIONS, s.logo || '', 'নেই') + '</select>'
+    + '<label for="fIcon">আইকন<small>লোগো না থাকলে এই আইকন দেখাবে</small></label>'
+    + '<select id="fIcon">' + optionsHTML(ICON_OPTIONS, s.icon || '', 'নেই') + '</select>'
+    + '</div>'
+    + '<button class="btn" data-act="saveSvc" data-id="' + esc(s.uid) + '">✓ সেভ করুন</button>';
+  if (!isNew) {
+    h += '<button class="btn danger" data-act="delSvc" data-id="' + esc(s.uid) + '">এই সার্ভিস মুছে ফেলুন</button>';
+  }
+  return h;
+}
+function readServiceForm(uid){
+  var old = serviceByUid(uid) || {};
+  var offerRaw = $('fOffer').value.trim();
+  return {
+    uid: uid,
+    catId: $('fCat').value,
+    name: $('fName').value.trim(),
+    desc: $('fDesc').value.trim(),
+    points: $('fPoints').value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean),
+    badge: $('fBadge').value,
+    offer: numberToOffer(offerRaw === '' ? '' : Number(offerRaw)),
+    official: $('fOfficial').value.trim(),
+    stock: $('fStock').checked,
+    poster: $('fPoster').value,
+    logo: $('fLogo').value,
+    icon: $('fIcon').value || 'spark',
+    plans: readPlansFromForm().filter(function(pl){ return pl.t !== ''; })
+  };
+}
+
+/* ===== ভিউ: ক্যাটাগরি এডিট ===== */
+function categoryEditHTML(catId, draft){
+  var c = draft || catById(catId);
+  if (!c) return homeHTML();
+  var isNew = !catById(c.id);
+  return '<button class="back" data-act="' + (isNew ? 'home' : 'openCat') + '" data-id="' + esc(c.id) + '">‹ পিছনে</button>'
+    + '<h1>' + (isNew ? 'নতুন ক্যাটাগরি' : 'ক্যাটাগরি বদলান') + '</h1>'
+    + bannersHTML()
+    + '<div class="card">'
+    + '<label for="cNameBn">বাংলা নাম</label>'
+    + '<input type="text" id="cNameBn" value="' + esc(c.nameBn) + '" placeholder="যেমন: মূল সার্ভিস">'
+    + '<label for="cNameEn">ইংরেজি নাম</label>'
+    + '<input type="text" id="cNameEn" value="' + esc(c.nameEn) + '" placeholder="যেমন: Main Services">'
+    + '<label for="cLabel">ছোট লেবেল<small>কার্ডের উপরে ছোট করে দেখায়</small></label>'
+    + '<input type="text" id="cLabel" value="' + esc(c.label || '') + '" placeholder="যেমন: Main Service">'
+    + '<label for="cDescBn">বাংলা বিবরণ</label>'
+    + '<textarea id="cDescBn">' + esc(c.descBn || '') + '</textarea>'
+    + '<label for="cDescEn">ইংরেজি বিবরণ</label>'
+    + '<textarea id="cDescEn">' + esc(c.descEn || '') + '</textarea>'
+    + '<label for="cIcon">আইকন</label>'
+    + '<select id="cIcon">' + optionsHTML(CAT_ICON_OPTIONS, c.icon || 'spark') + '</select>'
+    + '</div>'
+    + '<button class="btn" data-act="saveCat" data-id="' + esc(c.id) + '">✓ সেভ করুন</button>';
+}
+
+/* ===== ভিউ: সেটিংস ===== */
+var TEXT_LABELS = [
+  ['welcomeBn', 'স্বাগতম লেখা (বাংলা)'], ['welcomeEn', 'স্বাগতম লেখা (ইংরেজি)'],
+  ['slide2SubBn', 'ইনট্রো ২য় লেখা (বাংলা)'], ['slide2SubEn', 'ইনট্রো ২য় লেখা (ইংরেজি)'],
+  ['orderLineBn', 'অর্ডারের লাইন (বাংলা)'], ['orderLineEn', 'অর্ডারের লাইন (ইংরেজি)'],
+  ['heroTitleBn', 'বড় শিরোনাম — প্রথম অংশ (বাংলা)'], ['heroTitleGradBn', 'বড় শিরোনাম — রঙিন অংশ (বাংলা)'],
+  ['heroTitleEn', 'বড় শিরোনাম — প্রথম অংশ (ইংরেজি)'], ['heroTitleGradEn', 'বড় শিরোনাম — রঙিন অংশ (ইংরেজি)'],
+  ['heroSubBn', 'শিরোনামের নিচের লেখা (বাংলা)'], ['heroSubEn', 'শিরোনামের নিচের লেখা (ইংরেজি)'],
+  ['helpTitleBn', 'সাহায্যের শিরোনাম (বাংলা)'], ['helpTitleEn', 'সাহায্যের শিরোনাম (ইংরেজি)'],
+  ['helpDescBn', 'সাহায্যের বিবরণ (বাংলা)'], ['helpDescEn', 'সাহায্যের বিবরণ (ইংরেজি)'],
+  ['footerDescBn', 'নিচের বিবরণ (বাংলা)'], ['footerDescEn', 'নিচের বিবরণ (ইংরেজি)'],
+  ['hoursBn', 'খোলার সময় (বাংলা)'], ['hoursEn', 'খোলার সময় (ইংরেজি)']
+];
+function settingsHTML(){
+  var st = view.settingsDraft || DATA.settings;
+  var h = '<button class="back" data-act="home">‹ পিছনে</button>'
+    + '<h1>সেটিংস</h1>'
+    + '<p class="sub">বদলে একদম নিচে সেভ চাপুন।</p>'
+    + bannersHTML()
+    + '<div class="card"><b style="font-size:18px">WhatsApp নম্বর</b>'
+    + '<label for="setWa">নম্বর<small>দেশের কোডসহ, শুধু সংখ্যা। যেমন: 8801350323800</small></label>'
+    + '<input type="tel" inputmode="numeric" id="setWa" value="' + esc(st.wa) + '">'
+    + '<p class="hint">সব অর্ডার বাটন এই নম্বরেই যাবে।</p></div>'
+    + '<h2>সাইটের লেখা</h2><div class="card">';
+  TEXT_LABELS.forEach(function(pair){
+    var key = pair[0];
+    h += '<label for="txt_' + key + '">' + esc(pair[1]) + '</label>'
+      + '<textarea id="txt_' + key + '" style="min-height:64px">' + esc(st.texts[key] || '') + '</textarea>';
+  });
+  h += '</div><h2>অর্ডারের ধাপ (' + st.steps.length + 'টি)</h2><div id="stepRows">';
+  st.steps.forEach(function(step, i){ h += stepRowHTML(step, i); });
+  h += '</div><button class="btn secondary" data-act="addStep">＋ আরেকটা ধাপ যোগ করুন</button>'
+    + '<h2>প্রশ্ন-উত্তর (' + st.faq.length + 'টি)</h2><div id="faqRows">';
+  st.faq.forEach(function(f, i){ h += faqRowHTML(f, i); });
+  h += '</div><button class="btn secondary" data-act="addFaq">＋ আরেকটা প্রশ্ন যোগ করুন</button>'
+    + '<button class="btn" data-act="saveSettings">✓ সেভ করুন</button>';
+  return h;
+}
+function stepRowHTML(step, i){
+  return '<div class="plan-box" data-step-row>'
+    + '<div class="plan-head"><b>ধাপ ' + (i + 1) + '</b>'
+    + '<button type="button" class="del-plan" data-act="delStep" data-i="' + i + '">মুছুন</button></div>'
+    + '<label>শিরোনাম (বাংলা)</label><input type="text" data-step="titleBn" value="' + esc(step.titleBn) + '">'
+    + '<label>শিরোনাম (ইংরেজি)</label><input type="text" data-step="titleEn" value="' + esc(step.titleEn) + '">'
+    + '<label>বিবরণ (বাংলা)</label><textarea data-step="descBn" style="min-height:64px">' + esc(step.descBn) + '</textarea>'
+    + '<label>বিবরণ (ইংরেজি)</label><textarea data-step="descEn" style="min-height:64px">' + esc(step.descEn) + '</textarea>'
+    + '</div>';
+}
+function faqRowHTML(f, i){
+  return '<div class="plan-box" data-faq-row>'
+    + '<div class="plan-head"><b>প্রশ্ন ' + (i + 1) + '</b>'
+    + '<button type="button" class="del-plan" data-act="delFaq" data-i="' + i + '">মুছুন</button></div>'
+    + '<label>প্রশ্ন (বাংলা)</label><input type="text" data-faq="qBn" value="' + esc(f.qBn) + '">'
+    + '<label>প্রশ্ন (ইংরেজি)</label><input type="text" data-faq="qEn" value="' + esc(f.qEn) + '">'
+    + '<label>উত্তর (বাংলা)</label><textarea data-faq="aBn">' + esc(f.aBn) + '</textarea>'
+    + '<label>উত্তর (ইংরেজি)</label><textarea data-faq="aEn">' + esc(f.aEn) + '</textarea>'
+    + '</div>';
+}
+function readRows(attr, fields){
+  var rows = [];
+  document.querySelectorAll('[data-' + attr + '-row]').forEach(function(row){
+    var obj = {};
+    fields.forEach(function(f){
+      obj[f] = row.querySelector('[data-' + attr + '="' + f + '"]').value.trim();
+    });
+    rows.push(obj);
+  });
+  return rows;
+}
+function collectSettings(){
+  var texts = {};
+  TEXT_LABELS.forEach(function(pair){
+    texts[pair[0]] = $('txt_' + pair[0]).value;
+  });
+  /* লেবেলে নেই এমন পুরনো লেখা থাকলে ধরে রাখা */
+  Object.keys(DATA.settings.texts).forEach(function(k){
+    if (!(k in texts)) texts[k] = DATA.settings.texts[k];
+  });
+  return {
+    wa: $('setWa').value.replace(/[^0-9]/g, ''),
+    texts: texts,
+    steps: readRows('step', ['titleBn','titleEn','descBn','descEn']),
+    faq: readRows('faq', ['qBn','qEn','aBn','aEn'])
+  };
+}
+
+/* ===== ভিউ: রিভিউ ===== */
+function reviewCardHTML(r, kind, i){
+  var h = '<div class="card">'
+    + '<b style="font-size:17px">' + esc(r.name) + '</b> '
+    + '<span class="stars">' + starText(r.rating || 5) + '</span>'
+    + '<div class="muted" style="font-size:14px">' + esc(r.service || '') + (r.date ? ' • ' + esc(r.date) : '') + '</div>'
+    + '<p class="review-text">' + esc(r.text) + '</p>';
+  if (kind === 'inbox') {
+    h += '<div class="row">'
+      + '<button class="btn small" data-act="approveReview" data-id="' + esc(r._id) + '">✓ অনুমোদন দিন</button>'
+      + '<button class="btn small danger" data-act="delInboxReview" data-id="' + esc(r._id) + '">মুছে ফেলুন</button>'
+      + '</div><p class="hint">অনুমোদন দিলেই সাইটে সবাই দেখতে পাবে।</p>';
+  } else {
+    h += '<button class="btn small danger" data-act="delApprovedReview" data-i="' + i + '">সাইট থেকে মুছে ফেলুন</button>';
+  }
+  return h + '</div>';
+}
+function reviewsHTML(){
+  var h = '<button class="back" data-act="home">‹ পিছনে</button>'
+    + '<h1>রিভিউ</h1>'
+    + '<p class="sub">কাস্টমার সাইট থেকে রিভিউ দিলে এখানে আসবে। অনুমোদন দিলে তবেই সাইটে দেখা যাবে।</p>'
+    + bannersHTML()
+    + '<h2>নতুন রিভিউ — অনুমোদনের অপেক্ষায় (' + inboxReviews.length + 'টি)</h2>';
+  if (inboxError) {
+    h += '<div class="banner err">নতুন রিভিউ আনা যায়নি — ' + esc(inboxError) + '</div>';
+  } else if (!inboxReviews.length) {
+    h += '<div class="card center muted">এখন কোনো নতুন রিভিউ অপেক্ষায় নেই।</div>';
+  } else {
+    inboxReviews.forEach(function(r){ h += reviewCardHTML(r, 'inbox'); });
+  }
+  h += '<h2>সাইটে দেখা যাচ্ছে (' + approvedReviews.length + 'টি)</h2>';
+  if (!approvedReviews.length) {
+    h += '<div class="card center muted">এখনো কোনো রিভিউ অনুমোদন দেওয়া হয়নি।</div>';
+  } else {
+    approvedReviews.forEach(function(r, i){ h += reviewCardHTML(r, 'approved', i); });
+  }
+  return h;
+}
+function saveApprovedReviews(msg){
+  if (!guardWrite() || busy) return Promise.resolve(false);
+  busy = true; renderBusy();
+  return db.collection('sgx').doc('reviews').set({
+    items: approvedReviews,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedBy: user.email
+  }).then(function(){
+    busy = false; toast(msg); render(); return true;
+  }).catch(function(err){
+    busy = false; render();
+    toast('হয়নি — ' + bnError(err), true);
+    return false;
+  });
+}
+
+
+/* ===== রেন্ডার + বাটনের কাজ ===== */
+function render(){
+  var app = $('app');
+  $('logoutBtn').style.display = user ? '' : 'none';
+  $('headSub').textContent = user
+    ? ('লগইন: ' + user.email + (canWrite() ? ' ✓' : ''))
+    : 'অ্যাডমিন লগইন';
+  if (!user) { app.innerHTML = loginHTML(); return; }
+  if (view.name === 'loading' || !DATA) {
+    app.innerHTML = '<div class="spin"></div><p class="center muted">ডেটা আনা হচ্ছে…</p>';
+    return;
+  }
+  if (view.name === 'home') app.innerHTML = homeHTML();
+  else if (view.name === 'cat') app.innerHTML = categoryHTML(view.id);
+  else if (view.name === 'svc') app.innerHTML = serviceHTML(view.id, view.draft);
+  else if (view.name === 'catEdit') app.innerHTML = categoryEditHTML(view.id, view.draft);
+  else if (view.name === 'settings') app.innerHTML = settingsHTML();
+  else if (view.name === 'reviews') app.innerHTML = reviewsHTML();
+  else app.innerHTML = homeHTML();
+
+  var search = $('homeSearch');
+  if (search) {
+    search.addEventListener('input', function(){
+      view.q = search.value;
+      $('searchResults').innerHTML = searchResultsHTML(view.q);
+    });
+  }
+  var stock = $('fStock');
+  if (stock) {
+    stock.addEventListener('change', function(){
+      $('stockLabel').textContent = stock.checked
+        ? 'In Stock — বিক্রি হচ্ছে' : 'Stock নেই — বিক্রি বন্ধ';
+    });
+  }
+}
+
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-act]');
+  if (!btn || btn.disabled) return;
+  var act = btn.getAttribute('data-act');
+  var id = btn.getAttribute('data-id');
+
+  if (act === 'googleLogin') googleLogin();
+  else if (act === 'emailLogin') emailLogin();
+  else if (act === 'emailSignup') emailSignup();
+  else if (act === 'resetPass') resetPass();
+  else if (act === 'resendVerify') resendVerify();
+  else if (act === 'checkVerified') checkVerified();
+  else if (act === 'home') go({ name: 'home', q: '' });
+  else if (act === 'openCat') go({ name: 'cat', id: id });
+  else if (act === 'openSvc') go({ name: 'svc', id: id });
+  else if (act === 'openSettings') go({ name: 'settings' });
+  else if (act === 'openReviews') go({ name: 'reviews' });
+  else if (act === 'seedSetup') {
+    if (!guardWrite()) return;
+    DATA = clone(SEED);
+    saveSite('প্রথমবার সেটআপ হয়ে গেছে ✓ এখন থেকে এখানকার বদলই সাইটে দেখা যাবে।');
+  }
+  else if (act === 'newSvc') {
+    var uid = 's' + Date.now().toString(36);
+    go({ name: 'svc', id: uid, draft: {
+      uid: uid, catId: id, name: '', desc: '', points: [], badge: '',
+      offer: WA_PRICE, official: '', stock: true, poster: '', logo: '', icon: 'spark',
+      plans: [{ t: '', p: null, old: null, note: '' }]
+    }});
+  }
+  else if (act === 'addPlan') {
+    var plans = readPlansFromForm();
+    plans.push({ t: '', p: null, old: null, note: '' });
+    var cur = readServiceForm(view.id);
+    cur.plans = plans;
+    view.draft = cur; render();
+  }
+  else if (act === 'delPlan') {
+    var plans2 = readPlansFromForm();
+    plans2.splice(Number(btn.getAttribute('data-i')), 1);
+    var cur2 = readServiceForm(view.id);
+    cur2.plans = plans2;
+    view.draft = cur2; render();
+  }
+  else if (act === 'saveSvc') {
+    var svc = readServiceForm(id);
+    if (!svc.name) { toast('সার্ভিসের নামটা লিখুন।', true); $('fName').focus(); return; }
+    var idx = DATA.services.findIndex(function(s){ return s.uid === id; });
+    var backup = clone(DATA.services);
+    if (idx >= 0) DATA.services[idx] = svc; else DATA.services.push(svc);
+    saveSite('"' + svc.name + '" সেভ হয়ে গেছে ✓').then(function(ok){
+      if (!ok) { DATA.services = backup; render(); return; }
+      go({ name: 'cat', id: svc.catId });
+    });
+  }
+  else if (act === 'delSvc') {
+    var svcDel = serviceByUid(id);
+    confirmModal('সার্ভিস মুছে ফেলবেন?',
+      '"' + (svcDel ? svcDel.name : '') + '" সাইট থেকে পুরোপুরি মুছে যাবে। ফেরত আনা যাবে না।',
+      'হ্যাঁ, মুছে ফেলুন').then(function(yes){
+      if (!yes) return;
+      var backup = clone(DATA.services);
+      var catId = svcDel ? svcDel.catId : null;
+      DATA.services = DATA.services.filter(function(s){ return s.uid !== id; });
+      saveSite('সার্ভিস মুছে ফেলা হয়েছে।').then(function(ok){
+        if (!ok) { DATA.services = backup; render(); return; }
+        go({ name: 'cat', id: catId });
+      });
+    });
+  }
+  else if (act === 'newCat') {
+    var cid = 'cat-' + Date.now().toString(36);
+    go({ name: 'catEdit', id: cid, draft: {
+      id: cid, icon: 'spark', label: '', nameBn: '', nameEn: '', descBn: '', descEn: ''
+    }});
+  }
+  else if (act === 'editCat') go({ name: 'catEdit', id: id });
+  else if (act === 'saveCat') {
+    var cat = {
+      id: id,
+      icon: $('cIcon').value,
+      label: $('cLabel').value.trim(),
+      nameBn: $('cNameBn').value.trim(),
+      nameEn: $('cNameEn').value.trim(),
+      descBn: $('cDescBn').value.trim(),
+      descEn: $('cDescEn').value.trim()
+    };
+    if (!cat.nameBn && !cat.nameEn) { toast('ক্যাটাগরির নামটা লিখুন।', true); return; }
+    if (!cat.label) cat.label = cat.nameEn || cat.nameBn;
+    var cidx = DATA.categories.findIndex(function(c){ return c.id === id; });
+    var cbackup = clone(DATA.categories);
+    if (cidx >= 0) DATA.categories[cidx] = cat; else DATA.categories.push(cat);
+    saveSite('ক্যাটাগরি সেভ হয়ে গেছে ✓').then(function(ok){
+      if (!ok) { DATA.categories = cbackup; render(); return; }
+      go({ name: 'cat', id: id });
+    });
+  }
+  else if (act === 'delCat') {
+    var catDel = catById(id);
+    var inside = servicesOf(id).length;
+    if (inside > 0) {
+      toast('এই ক্যাটাগরিতে ' + inside + 'টি সার্ভিস আছে। আগে সার্ভিসগুলো অন্য ক্যাটাগরিতে নিন বা মুছুন, তারপর ক্যাটাগরি মোছা যাবে।', true);
+      return;
+    }
+    confirmModal('ক্যাটাগরি মুছে ফেলবেন?',
+      '"' + (catDel ? catDel.nameBn : '') + '" সাইট থেকে মুছে যাবে।',
+      'হ্যাঁ, মুছে ফেলুন').then(function(yes){
+      if (!yes) return;
+      var backup = clone(DATA.categories);
+      DATA.categories = DATA.categories.filter(function(c){ return c.id !== id; });
+      saveSite('ক্যাটাগরি মুছে ফেলা হয়েছে।').then(function(ok){
+        if (!ok) { DATA.categories = backup; render(); return; }
+        go({ name: 'home' });
+      });
+    });
+  }
+  else if (act === 'addStep' || act === 'delStep' || act === 'addFaq' || act === 'delFaq') {
+    var collected = collectSettings();
+    if (act === 'addStep') collected.steps.push({ titleBn: '', titleEn: '', descBn: '', descEn: '' });
+    if (act === 'delStep') collected.steps.splice(Number(btn.getAttribute('data-i')), 1);
+    if (act === 'addFaq') collected.faq.push({ qBn: '', qEn: '', aBn: '', aEn: '' });
+    if (act === 'delFaq') collected.faq.splice(Number(btn.getAttribute('data-i')), 1);
+    view.settingsDraft = collected;
+    render();
+  }
+  else if (act === 'saveSettings') {
+    var collected2 = collectSettings();
+    if (collected2.wa.length < 10) {
+      toast('WhatsApp নম্বরটা ঠিক মনে হচ্ছে না। দেশের কোডসহ পুরো নম্বর লিখুন (যেমন 8801350323800)।', true);
+      return;
+    }
+    collected2.steps = collected2.steps.filter(function(s){ return s.titleBn || s.titleEn; });
+    collected2.faq = collected2.faq.filter(function(f){ return f.qBn || f.qEn; });
+    var sbackup = clone(DATA.settings);
+    DATA.settings = collected2;
+    saveSite('সেটিংস সেভ হয়ে গেছে ✓').then(function(ok){
+      if (!ok) { DATA.settings = sbackup; render(); }
+    });
+  }
+  else if (act === 'approveReview') {
+    if (!guardWrite()) return;
+    var rev = inboxReviews.filter(function(r){ return r._id === id; })[0];
+    if (!rev) return;
+    var already = approvedReviews.some(function(r){
+      return r.name === rev.name && r.text === rev.text && r.date === rev.date;
+    });
+    if (already) {
+      toast('এই রিভিউ আগেই অনুমোদন হয়ে সাইটে আছে। এটা মুছে ফেলুন।', true);
+      return;
+    }
+    var clean = {
+      name: rev.name, service: rev.service, rating: rev.rating,
+      text: rev.text, date: rev.date, approved: true
+    };
+    approvedReviews.unshift(clean);
+    saveApprovedReviews('রিভিউ অনুমোদন হয়ে গেছে ✓ এখন সাইটে দেখা যাবে।').then(function(ok){
+      if (!ok) { approvedReviews.shift(); render(); return; }
+      db.collection('sgxReviewInbox').doc(id).delete().then(function(){
+        inboxReviews = inboxReviews.filter(function(r){ return r._id !== id; });
+        render();
+      }).catch(function(){ /* অনুমোদিত তালিকায় উঠে গেছে; ইনবক্সে থাকলে আবার মুছা যাবে */ });
+    });
+  }
+  else if (act === 'delInboxReview') {
+    if (!guardWrite()) return;
+    confirmModal('রিভিউ মুছে ফেলবেন?', 'এই রিভিউটা সাইটে যাবে না, পুরোপুরি মুছে যাবে।', 'হ্যাঁ, মুছে ফেলুন')
+      .then(function(yes){
+        if (!yes) return;
+        db.collection('sgxReviewInbox').doc(id).delete().then(function(){
+          inboxReviews = inboxReviews.filter(function(r){ return r._id !== id; });
+          toast('রিভিউ মুছে ফেলা হয়েছে।');
+          render();
+        }).catch(function(err){ toast('মোছা যায়নি — ' + bnError(err), true); });
+      });
+  }
+  else if (act === 'delApprovedReview') {
+    var i = Number(btn.getAttribute('data-i'));
+    confirmModal('রিভিউ সাইট থেকে মুছবেন?', 'মুছলে সাইটে আর দেখা যাবে না।', 'হ্যাঁ, মুছে ফেলুন')
+      .then(function(yes){
+        if (!yes) return;
+        var removed = approvedReviews.splice(i, 1)[0];
+        saveApprovedReviews('রিভিউ সাইট থেকে মুছে ফেলা হয়েছে।').then(function(ok){
+          if (!ok && removed) { approvedReviews.splice(i, 0, removed); render(); }
+        });
+      });
+  }
+});
+
+$('logoutBtn').addEventListener('click', function(){
+  auth.signOut().then(function(){ toast('বের হয়ে গেছেন। আবার লগইন করতে পারবেন।'); });
+});
+
+/* ===== শুরু ===== */
+auth.getRedirectResult().catch(function(err){
+  if (err && err.code) toast(bnError(err), true);
+});
+auth.onAuthStateChanged(function(u){
+  user = u;
+  if (u) loadAll();
+  else { DATA = null; view = { name: 'login' }; render(); }
+});
+render();
+
+</script>
+</body>
+</html>
