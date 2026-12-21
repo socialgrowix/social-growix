@@ -1900,6 +1900,44 @@
       if (typeof adminUnlocked !== 'undefined' && adminUnlocked) renderAdmin();
     }).catch(function(){ clearCloudUser(); });
   }
+
+  function cloudSignInEmail(email, pass){
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + FIREBASE_API_KEY, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email, password:pass, returnSecureToken:true})
+    }).then(function(r){ return r.json().then(function(j){
+      if (!r.ok || !j.idToken) throw new Error('login failed');
+      setCloudUser(j.email || email, j.idToken, j.refreshToken, j.expiresIn);
+    }); });
+  }
+  function cloudSignInGoogle(){ location.href = '/admin.html'; }
+
+  function fsEncode(v){
+    if (v === null || v === undefined) return {nullValue:null};
+    if (typeof v === 'string') return {stringValue:v};
+    if (typeof v === 'boolean') return {booleanValue:v};
+    if (typeof v === 'number') return Number.isInteger(v) ? {integerValue:String(v)} : {doubleValue:v};
+    if (Array.isArray(v)) return {arrayValue:{values:v.map(fsEncode)}};
+    return {mapValue:{fields:fsEncodeFields(v)}};
+  }
+  function fsEncodeFields(o){
+    var out = {};
+    Object.keys(o || {}).forEach(function(k){ out[k] = fsEncode(o[k]); });
+    return out;
+  }
+  function pushCloudDoc(name, data){
+    if (!cloudUser) return Promise.resolve();
+    return cloudIdToken().then(function(token){
+      return fetch(FIRESTORE_DOC + name, {
+        method:'PATCH',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer ' + token},
+        body:JSON.stringify({fields:fsEncodeFields(data)})
+      });
+    }).then(function(r){ if (!r.ok) throw new Error('push ' + r.status); })
+      .catch(function(){ toast('লাইভে সেভ হয়নি — নেট দেখে আবার চেষ্টা করুন।'); });
+  }
+  function pushSiteToCloud(){ return pushCloudDoc('site', DATA); }
+  function pushReviewsToCloud(){ return pushCloudDoc('reviews', {items:reviews}); }
   function afterCloudSignIn(){
     toast('✓ লাইভ লগইন হয়েছে — এখন বদল সেভ হলেই সব কাস্টমার দেখবে।');
     renderAdmin();
