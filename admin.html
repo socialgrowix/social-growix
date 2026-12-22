@@ -152,7 +152,8 @@
 'use strict';
 /* ===== Social Growix অ্যাডমিন প্যানেল =====
    ডেটা থাকে Firestore-এ: sgx/site (পুরো সাইট), sgx/reviews (অনুমোদিত রিভিউ),
-   sgxReviewInbox (কাস্টমারের নতুন রিভিউ, অনুমোদনের অপেক্ষায়)।
+   sgxReviewInbox (কাস্টমারের নতুন রিভিউ, অনুমোদনের অপেক্ষায়),
+   sgxOrderInbox (ওয়েবসাইটের অর্ডার ফর্ম থেকে আসা নতুন অর্ডার)।
    লিখতে পারেন শুধু বসের দুই ইমেইল — নিয়ম Firestore rules-এ বাঁধা। */
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyBmFoZJmuNmxUOoNlFF7mNxMwaodCb0t3k",
@@ -178,6 +179,8 @@ var docExists = false;    /* sgx/site আছে কিনা */
 var approvedReviews = []; /* sgx/reviews items */
 var inboxReviews = [];    /* sgxReviewInbox (অপেক্ষমাণ) */
 var inboxError = '';
+var inboxOrders = [];     /* sgxOrderInbox (নতুন অর্ডার) */
+var ordersError = '';
 var view = { name: 'loading' };
 var busy = false;
 
@@ -261,12 +264,28 @@ function loadAll(){
     inboxReviews = [];
     inboxError = bnError(err);
   });
-  return Promise.all([siteP, revP, inboxP]).then(function(){
+  var ordersP = loadOrders();
+  return Promise.all([siteP, revP, inboxP, ordersP]).then(function(){
     view = { name: 'home' }; render();
   }).catch(function(err){
     DATA = clone(SEED); docExists = false;
     view = { name: 'home' }; render();
     toast('সার্ভার থেকে ডেটা আনা যায়নি — ' + bnError(err), true);
+  });
+}
+function loadOrders(){
+  return db.collection('sgxOrderInbox').get().then(function(qs){
+    inboxOrders = [];
+    qs.forEach(function(doc){
+      var d = doc.data(); d._id = doc.id; inboxOrders.push(d);
+    });
+    inboxOrders.sort(function(a, b){
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+    ordersError = '';
+  }).catch(function(err){
+    inboxOrders = [];
+    ordersError = bnError(err);
   });
 }
 function guardWrite(){
@@ -445,6 +464,11 @@ function homeHTML(){
     + '<button class="cat-card" data-act="openSettings">'
     + '<span class="cat-ic">⚙</span><span class="cat-txt"><b>সেটিংস</b>'
     + '<small>WhatsApp নম্বর, সাইটের লেখা, ধাপ ও প্রশ্ন-উত্তর</small></span><span class="arr">›</span></button>'
+    + '<button class="cat-card" data-act="openOrders">'
+    + '<span class="cat-ic">🛒</span><span class="cat-txt"><b>অর্ডার</b>'
+    + '<small>ওয়েবসাইটের ফর্ম থেকে আসা অর্ডার'
+    + (inboxOrders.length ? ' • <span class="pill warn">নতুন ' + inboxOrders.length + 'টি</span>' : '')
+    + '</small></span><span class="arr">›</span></button>'
     + '<button class="cat-card" data-act="openReviews">'
     + '<span class="cat-ic">★</span><span class="cat-txt"><b>রিভিউ</b>'
     + '<small>অনুমোদিত ' + approvedReviews.length + 'টি'
@@ -718,6 +742,55 @@ function collectSettings(){
   };
 }
 
+/* ===== ভিউ: অর্ডার ===== */
+function orderWaNumber(phone){
+  var d = String(phone || '').replace(/[^0-9]/g, '');
+  if (d.indexOf('880') === 0) return d;
+  if (d.indexOf('0') === 0) return '880' + d.slice(1);
+  return d;
+}
+function orderDateText(iso){
+  if (!iso) return '';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  try {
+    return d.toLocaleString('bn-BD', {day:'numeric', month:'long', year:'numeric', hour:'numeric', minute:'2-digit'});
+  } catch (e) { return d.toLocaleString(); }
+}
+function orderCardHTML(o){
+  var wa = orderWaNumber(o.phone);
+  var msg = 'আসসালামু আলাইকুম ' + (o.name || '') + ', Social Growix থেকে বলছি। আপনি \"' + (o.service || '') + '\" অর্ডার করেছেন। বিস্তারিত জানাচ্ছি।';
+  var h = '<div class="card">'
+    + '<b style="font-size:17px">' + esc(o.name) + '</b> '
+    + '<span class="pill warn">নতুন অর্ডার</span>'
+    + '<div class="muted" style="font-size:14px;margin-top:4px">📱 ' + esc(o.phone)
+    + (o.createdAt ? ' • ' + esc(orderDateText(o.createdAt)) : '') + '</div>'
+    + '<p class="review-text"><b>সার্ভিস:</b> ' + esc(o.service) + '</p>';
+  if (o.note) h += '<p class="review-text"><b>নোট:</b> ' + esc(o.note) + '</p>';
+  h += '<div class="row">'
+    + (wa ? '<a class="btn small" style="text-decoration:none;background:#1faa55;color:#fff" target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent(msg) + '">WhatsApp-এ মেসেজ</a>' : '')
+    + '<button class="btn small danger" data-act="delOrder" data-id="' + esc(o._id) + '">মুছে ফেলুন</button>'
+    + '</div><p class="hint">কাজ শেষ হলে অর্ডারটা মুছে ফেলুন, তাহলে তালিকা পরিষ্কার থাকবে।</p>'
+    + '</div>';
+  return h;
+}
+function ordersHTML(){
+  var h = '<button class="back" data-act="home">‹ পিছনে</button>'
+    + '<h1>অর্ডার</h1>'
+    + '<p class="sub">কাস্টমার ওয়েবসাইটের অর্ডার ফর্ম থেকে অর্ডার দিলে এখানে আসবে। WhatsApp বোতামে চেপে সরাসরি কাস্টমারকে মেসেজ পাঠান।</p>'
+    + bannersHTML()
+    + '<button class="btn secondary" data-act="reloadOrders">↻ নতুন অর্ডার আছে কিনা দেখুন</button>'
+    + '<h2>নতুন অর্ডার (' + inboxOrders.length + 'টি)</h2>';
+  if (ordersError) {
+    h += '<div class="banner err">অর্ডার আনা যায়নি — ' + esc(ordersError) + '</div>';
+  } else if (!inboxOrders.length) {
+    h += '<div class="card center muted">এখন কোনো নতুন অর্ডার নেই। কাস্টমার ফর্ম থেকে অর্ডার দিলে এখানে দেখা যাবে।</div>';
+  } else {
+    inboxOrders.forEach(function(o){ h += orderCardHTML(o); });
+  }
+  return h;
+}
+
 /* ===== ভিউ: রিভিউ ===== */
 function reviewCardHTML(r, kind, i){
   var h = '<div class="card">'
@@ -791,6 +864,7 @@ function render(){
   else if (view.name === 'catEdit') app.innerHTML = categoryEditHTML(view.id, view.draft);
   else if (view.name === 'settings') app.innerHTML = settingsHTML();
   else if (view.name === 'reviews') app.innerHTML = reviewsHTML();
+  else if (view.name === 'orders') app.innerHTML = ordersHTML();
   else app.innerHTML = homeHTML();
 
   var search = $('homeSearch');
@@ -826,6 +900,24 @@ document.addEventListener('click', function(e){
   else if (act === 'openSvc') go({ name: 'svc', id: id });
   else if (act === 'openSettings') go({ name: 'settings' });
   else if (act === 'openReviews') go({ name: 'reviews' });
+  else if (act === 'openOrders') go({ name: 'orders' });
+  else if (act === 'reloadOrders') {
+    loadOrders().then(function(){ render(); toast('অর্ডারের তালিকা হালনাগাদ হয়েছে।'); });
+  }
+  else if (act === 'delOrder') {
+    if (!guardWrite()) return;
+    var ord = inboxOrders.filter(function(o){ return o._id === id; })[0];
+    confirmModal('অর্ডার মুছে ফেলবেন?',
+      (ord ? ord.name + '-এর অর্ডারটা' : 'এই অর্ডারটা') + ' পুরোপুরি মুছে যাবে। কাজ শেষ হয়ে থাকলে তবেই মুছুন।',
+      'হ্যাঁ, মুছে ফেলুন').then(function(yes){
+      if (!yes) return;
+      db.collection('sgxOrderInbox').doc(id).delete().then(function(){
+        inboxOrders = inboxOrders.filter(function(o){ return o._id !== id; });
+        toast('অর্ডার মুছে ফেলা হয়েছে।');
+        render();
+      }).catch(function(err){ toast('মোছা যায়নি — ' + bnError(err), true); });
+    });
+  }
   else if (act === 'seedSetup') {
     if (!guardWrite()) return;
     DATA = clone(SEED);

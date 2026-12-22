@@ -790,6 +790,24 @@
   .form-msg.show{display:block}
   .form-msg.ok{color:var(--green);background:rgba(46,224,111,.12);border:1px solid rgba(46,224,111,.45)}
   .form-msg.err{color:#ff7aa2;background:rgba(255,77,126,.1);border:1px solid rgba(255,77,126,.45)}
+  /* ===== Order form (WhatsApp ছাড়াই অর্ডার) ===== */
+  .order-layout{display:grid;gap:12px;margin-top:14px;align-items:start}
+  @media(min-width:860px){.order-layout{grid-template-columns:380px 1fr;gap:16px}}
+  .order-form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px;position:relative;overflow:hidden}
+  .order-form::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
+  .order-form h3{font-size:16px;font-weight:800}
+  .order-form .form-sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .order-form .field textarea{min-height:64px}
+  .order-submit{margin-top:16px;width:100%;border:0;background:var(--grad);color:#04140a;font-weight:900;font-size:14.5px;padding:13px;border-radius:12px;min-height:48px;cursor:pointer;font-family:inherit}
+  .order-submit:active{transform:scale(.98)}
+  .order-submit[disabled]{opacity:.6}
+  .order-wa-btn{display:none;margin-top:10px;text-align:center;text-decoration:none;background:var(--wa);color:#fff;font-weight:800;font-size:13.5px;padding:12px;border-radius:12px;min-height:46px}
+  .order-wa-btn.show{display:block}
+  .order-side{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .order-side h3{font-size:15px;font-weight:800}
+  .order-side ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.9}
+  .order-form-btn{width:100%;margin-top:12px;border:1.5px solid var(--green);background:rgba(46,224,111,.1);color:var(--green);font-weight:800;font-size:13.5px;padding:12px;border-radius:12px;min-height:46px;cursor:pointer;font-family:inherit}
+  .order-form-btn:active{transform:scale(.98)}
   .reviews-side{min-width:0}
   .reviews-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
   .reviews-summary .avg{font-size:26px;font-weight:900;line-height:1}
@@ -1299,6 +1317,50 @@
       <p data-bn="মাত্র কয়েক ধাপে অর্ডার শেষ।" data-en="Finish your order in a few simple steps.">মাত্র কয়েক ধাপে অর্ডার শেষ।</p>
     </div></div>
     <div class="steps" id="stepsGrid"></div>
+  </section>
+
+  <!-- ===== ORDER FORM (WhatsApp ছাড়াই ওয়েবসাইট থেকে অর্ডার) ===== -->
+  <section id="order">
+    <div class="sec-head"><div>
+      <h2>Order Form</h2>
+      <p data-bn="WhatsApp ছাড়াই এখান থেকে অর্ডার করুন — আমরা আপনার নম্বরে যোগাযোগ করবো।" data-en="Order right here without WhatsApp — we will contact you on your number.">WhatsApp ছাড়াই এখান থেকে অর্ডার করুন — আমরা আপনার নম্বরে যোগাযোগ করবো।</p>
+    </div></div>
+    <div class="order-layout">
+      <form class="order-form" id="orderForm" novalidate>
+        <h3 data-bn="অর্ডার করুন" data-en="Place an order">অর্ডার করুন</h3>
+        <p class="form-sub" data-bn="নিচের ঘরগুলো পূরণ করে অর্ডার জমা দিন। পেমেন্ট পরে বিকাশ/নগদে।" data-en="Fill in the fields below and submit. Pay later by bKash/Nagad.">নিচের ঘরগুলো পূরণ করে অর্ডার জমা দিন। পেমেন্ট পরে বিকাশ/নগদে।</p>
+        <div class="field">
+          <label for="orderName" data-bn="আপনার নাম" data-en="Your name">আপনার নাম</label>
+          <input type="text" id="orderName" maxlength="60" autocomplete="name" placeholder="যেমন: রহিম উদ্দিন">
+        </div>
+        <div class="field">
+          <label for="orderPhone" data-bn="মোবাইল / WhatsApp নম্বর" data-en="Mobile / WhatsApp number">মোবাইল / WhatsApp নম্বর</label>
+          <input type="tel" id="orderPhone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="যেমন: 01XXXXXXXXX">
+        </div>
+        <div class="field">
+          <label for="orderService" data-bn="কোন সার্ভিস নিতে চান?" data-en="Which service do you want?">কোন সার্ভিস নিতে চান?</label>
+          <input type="text" id="orderService" maxlength="120" list="orderServiceList" placeholder="সার্ভিসের নাম লিখুন বা বেছে নিন">
+          <datalist id="orderServiceList"></datalist>
+        </div>
+        <div class="field">
+          <label for="orderNote" data-bn="নোট (ঐচ্ছিক)" data-en="Note (optional)">নোট (ঐচ্ছিক)</label>
+          <textarea id="orderNote" maxlength="600" placeholder="প্যাকেজ বা অন্য কিছু জানাতে চাইলে লিখুন…"></textarea>
+        </div>
+        <button class="order-submit" type="submit" id="orderSubmit" data-bn="অর্ডার জমা দিন" data-en="Submit order">অর্ডার জমা দিন</button>
+        <p class="form-msg" id="orderMsg" aria-live="polite"></p>
+        <a class="order-wa-btn" id="orderWaBtn" href="#" target="_blank" rel="noopener" data-bn="WhatsApp-এও মেসেজ পাঠান" data-en="Also message on WhatsApp">WhatsApp-এও মেসেজ পাঠান</a>
+      </form>
+      <div class="order-side">
+        <h3 data-bn="অর্ডার দিলে তারপর কী হবে?" data-en="What happens after you order?">অর্ডার দিলে তারপর কী হবে?</h3>
+        <ul>
+          <li data-bn="আপনার অর্ডার সরাসরি আমাদের কাছে পৌঁছে যাবে।" data-en="Your order reaches us directly.">আপনার অর্ডার সরাসরি আমাদের কাছে পৌঁছে যাবে।</li>
+          <li data-bn="আমরা আপনার দেওয়া নম্বরে WhatsApp-এ যোগাযোগ করে দাম নিশ্চিত করবো।" data-en="We will contact you on WhatsApp to confirm the price.">আমরা আপনার দেওয়া নম্বরে WhatsApp-এ যোগাযোগ করে দাম নিশ্চিত করবো।</li>
+          <li data-bn="বিকাশ / নগদ / রকেটে পেমেন্টের পর সার্ভিস চালু হয়ে যাবে।" data-en="After payment by bKash/Nagad/Rocket, your service starts.">বিকাশ / নগদ / রকেটে পেমেন্টের পর সার্ভিস চালু হয়ে যাবে।</li>
+          <li><b>পেমেন্ট নম্বর (বিকাশ / নগদ / রকেট):</b> <span style="font-size:15px;font-weight:800;letter-spacing:.5px">01753762481</span></li>
+          <li data-bn="পাসওয়ার্ড কখনো চাওয়া হবে না।" data-en="We will never ask for your password.">পাসওয়ার্ড কখনো চাওয়া হবে না।</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- ===== REVIEWS (separate in-site option, not WhatsApp) ===== -->
@@ -1999,6 +2061,24 @@
       }})
     }).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); });
   }
+  /* কাস্টমারের অর্ডার লাইভে পাঠানো: প্রতিটা অর্ডার sgxOrderInbox-এ
+     আলাদা নতুন ডকুমেন্ট হিসেবে যায় (create-only, status='new')।
+     পড়া/মোছা শুধু অ্যাডমিনের — Firestore rules-এ তাই বাধ্যতামূলক।
+     নিয়ম চালু না থাকলে কাস্টমারকে সৎভাবে WhatsApp-এ পাঠাতে বলা হয়। */
+  function submitOrderToCloud(order){
+    return fetch(FIRESTORE_BASE + 'sgxOrderInbox', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({fields:{
+        name:{stringValue:order.name},
+        phone:{stringValue:order.phone},
+        service:{stringValue:order.service},
+        note:{stringValue:order.note || ''},
+        status:{stringValue:'new'},
+        createdAt:{stringValue:order.createdAt || new Date().toISOString()}
+      }})
+    }).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); });
+  }
   function loadReviewInbox(){
     if (!cloudUser) return;
     cloudIdToken().then(function(tok){
@@ -2130,6 +2210,17 @@
       return '<a href="#' + escHtml(cat.id) + '">' + escHtml(en ? cat.nameEn : cat.nameBn) + '</a>';
     }).join('');
     renderReviewOptions();
+    renderOrderOptions();
+  }
+  function renderOrderOptions(){
+    var dl = document.getElementById('orderServiceList');
+    if (!dl) return;
+    dl.innerHTML = '';
+    DATA.services.forEach(function(item){
+      var opt = document.createElement('option');
+      opt.value = item.name;
+      dl.appendChild(opt);
+    });
   }
   function renderReviewOptions(){
     var sel = document.getElementById('reviewService');
@@ -2248,6 +2339,9 @@
         + order
         + '</div>';
     }).join('');
+    if (item.stock) {
+      plansList.innerHTML += '<button class="order-form-btn" type="button" data-order-service="' + escHtml(item.name) + '">📝 WhatsApp ছাড়া ফর্মে অর্ডার করুন</button>';
+    }
     plansOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     document.getElementById('plansClose').focus();
@@ -2399,6 +2493,67 @@
   });
   renderReviews();
   loadCloudReviews();
+
+  /* ===== Order form: ওয়েবসাইট থেকে সরাসরি অর্ডার ===== */
+  var orderForm = document.getElementById('orderForm');
+  var orderName = document.getElementById('orderName');
+  var orderPhone = document.getElementById('orderPhone');
+  var orderService = document.getElementById('orderService');
+  var orderNote = document.getElementById('orderNote');
+  var orderMsg = document.getElementById('orderMsg');
+  var orderSubmit = document.getElementById('orderSubmit');
+  var orderWaBtn = document.getElementById('orderWaBtn');
+  function showOrderMsg(text, ok){
+    orderMsg.textContent = text;
+    orderMsg.className = 'form-msg show ' + (ok ? 'ok' : 'err');
+  }
+  /* কার্ডের View Plans থেকে "ফর্মে অর্ডার" চাপলে সার্ভিসের নাম নিজে বসে যাবে */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-order-service]') : null;
+    if (!btn) return;
+    orderService.value = btn.getAttribute('data-order-service') || '';
+    closePlans();
+    document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(function(){ orderName.focus(); }, 450);
+  });
+  orderForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var en = document.documentElement.lang === 'en';
+    var name = orderName.value.trim();
+    var phone = orderPhone.value.trim();
+    var service = orderService.value.trim();
+    var note = orderNote.value.trim();
+    if (!name) {
+      showOrderMsg(en ? 'Please write your name.' : 'আপনার নামটা লিখুন।', false);
+      orderName.focus(); return;
+    }
+    if (phone.replace(/[^0-9]/g, '').length < 10) {
+      showOrderMsg(en ? 'Please write a correct mobile/WhatsApp number.' : 'সঠিক মোবাইল/WhatsApp নম্বরটা লিখুন।', false);
+      orderPhone.focus(); return;
+    }
+    if (!service) {
+      showOrderMsg(en ? 'Please write which service you want.' : 'কোন সার্ভিস নিতে চান, সেটা লিখুন।', false);
+      orderService.focus(); return;
+    }
+    var order = {name:name, phone:phone, service:service, note:note,
+      createdAt:new Date().toISOString()};
+    orderSubmit.disabled = true;
+    showOrderMsg(en ? 'Sending your order…' : 'অর্ডার পাঠানো হচ্ছে…', true);
+    submitOrderToCloud(order).then(function(){
+      orderForm.reset();
+      orderWaBtn.href = waLink(service);
+      orderWaBtn.classList.add('show');
+      showOrderMsg(en
+        ? 'Thank you! Your order has been received. We will contact you on your WhatsApp number soon. You can also message us on WhatsApp right away.'
+        : 'ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। শীঘ্রই আপনার WhatsApp নম্বরে যোগাযোগ করবো। চাইলে এখনই WhatsApp-এও মেসেজ পাঠাতে পারেন।', true);
+    }).catch(function(){
+      orderWaBtn.href = waLink(service);
+      orderWaBtn.classList.add('show');
+      showOrderMsg(en
+        ? 'Sorry, the order could not be sent right now. Please send it on WhatsApp instead — tap the green button below.'
+        : 'দুঃখিত, অর্ডারটা এখন পাঠানো যায়নি। নিচের সবুজ বোতামে চেপে WhatsApp-এ অর্ডারটা পাঠিয়ে দিন।', false);
+    }).then(function(){ orderSubmit.disabled = false; });
+  });
 
   /* ===== Intro animation (~11.5s, 16:9) ===== */
   var heroBox = document.getElementById('heroBox');
