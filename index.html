@@ -2034,7 +2034,7 @@
     return '<div class="cloud-box off"><b>⚠️ এখনো লাইভ লগইন হয়নি</b><br>'
       + 'এখন বদল শুধু <b>এই ফোনেই</b> থাকবে — কাস্টমার দেখবে না। সব কাস্টমারকে দেখাতে Google দিয়ে লগইন করুন:'
       + '<button class="admin-big-btn" type="button" data-action="cloud-google">Google দিয়ে লগইন করুন</button>'
-      + '<input type="email" id="cloudEmail" placeholder="ইমেইল (Google না হলে)" autocomplete="username" aria-label="লাইভ লগইন ইমেইল">'
+      + '<input type="email" id="cloudEmail" value="safwanislam2805@gmail.com" autocomplete="username" aria-label="লাইভ লগইন ইমেইল">'
       + '<input type="password" id="cloudPass" placeholder="পাসওয়ার্ড" autocomplete="current-password" aria-label="লাইভ লগইন পাসওয়ার্ড">'
       + '<button class="admin-secondary" type="button" data-action="cloud-email">ইমেইল দিয়ে লগইন করুন</button></div>';
   }
@@ -3157,7 +3157,8 @@
     if (action === 'login') tryLogin();
     else if (action === 'cloud-google') cloudSignInGoogle();
     else if (action === 'cloud-email') {
-      var cEmail = document.getElementById('cloudEmail').value.trim();
+      var cEmail = document.getElementById('cloudEmail').value.trim().toLowerCase();
+      if (cEmail === 'smss7931@gmail.com') { document.getElementById('cloudEmail').value = 'safwanislam2805@gmail.com'; toast('বস, পাসওয়ার্ড বসানো আছে ইউটিউবের Gmail-এ। ইমেইল ঠিক করে দিলাম — এখন পাসওয়ার্ড দিয়ে আবার চাপুন।'); return; }
       var cPass = document.getElementById('cloudPass').value;
       if (!cEmail || !cPass) { toast('ইমেইল আর পাসওয়ার্ড দুটোই লিখুন।'); return; }
       toast('লগইন হচ্ছে…');

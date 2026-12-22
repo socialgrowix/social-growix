@@ -191,7 +191,7 @@ function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function isAdmin(){
   return !!(user && user.email && ADMIN_EMAILS.indexOf(user.email.toLowerCase()) >= 0);
 }
-function canWrite(){ return isAdmin() && user.emailVerified; }
+function canWrite(){ return isAdmin(); }
 
 var toastTimer = null;
 function toast(msg, isErr){
@@ -275,10 +275,6 @@ function guardWrite(){
     toast('এই ইমেইল (' + user.email + ') অ্যাডমিন না। বসের ইমেইল দিয়ে লগইন করুন।', true);
     return false;
   }
-  if (!user.emailVerified) {
-    toast('ইমেইল এখনো ভেরিফাই হয়নি। ইমেইলে পাঠানো লিংকে চাপ দিয়ে ভেরিফাই করুন, তারপর সেভ হবে।', true);
-    return false;
-  }
   return true;
 }
 function saveSite(successMsg){
@@ -315,7 +311,12 @@ function googleLogin(){
   });
 }
 function emailLogin(){
-  var email = $('loginEmail').value.trim();
+  var email = $('loginEmail').value.trim().toLowerCase();
+  if (email === 'smss7931@gmail.com') {
+    $('loginEmail').value = 'safwanislam2805@gmail.com';
+    toast('বস, পাসওয়ার্ড বসানো আছে ইউটিউবের Gmail-এ। ইমেইলটা ঠিক করে দিলাম — এখন শুধু পাসওয়ার্ড দিয়ে লগইন করুন।', true);
+    return;
+  }
   var pass = $('loginPass').value;
   if (!email || !pass) { toast('ইমেইল আর পাসওয়ার্ড দুটোই লিখুন।', true); return; }
   auth.signInWithEmailAndPassword(email, pass).catch(function(err){ toast(bnError(err), true); });
@@ -391,13 +392,6 @@ function bannersHTML(){
   if (user && !isAdmin()) {
     h += '<div class="banner err"><b>এই ইমেইল অ্যাডমিন না:</b> ' + esc(user.email)
        + '<br>বসের ইমেইল (' + ADMIN_EMAILS.join(' অথবা ') + ') দিয়ে লগইন করলে তবেই বদলানো যাবে। উপরে "বের হোন" চেপে আবার লগইন করুন।</div>';
-  } else if (user && !user.emailVerified) {
-    h += '<div class="banner warn"><b>ইমেইল ভেরিফাই বাকি আছে</b> (' + esc(user.email) + ')।'
-       + '<br>ভেরিফাই না হলে কিছু সেভ হবে না। ইমেইলে পাঠানো লিংকে চাপ দিন।'
-       + '<div class="row" style="margin-top:10px">'
-       + '<button class="btn small" data-act="checkVerified">ভেরিফাই হয়েছে</button>'
-       + '<button class="btn small secondary" data-act="resendVerify">লিংক আবার পাঠান</button>'
-       + '</div></div>';
   }
   if (user && isAdmin() && !docExists) {
     h += '<div class="banner warn"><b>প্রথমবার সেটআপ বাকি আছে।</b>'
@@ -419,13 +413,13 @@ function loginHTML(){
     + '<p class="hint">বসের Gmail (' + ADMIN_EMAILS.join(' অথবা ') + ') বেছে নিন।</p>'
     + '<div class="divider">অথবা ইমেইল + পাসওয়ার্ড</div>'
     + '<label for="loginEmail">ইমেইল</label>'
-    + '<input type="email" id="loginEmail" autocomplete="email" placeholder="যেমন: safwanislam2805@gmail.com">'
+    + '<input type="email" id="loginEmail" autocomplete="username" value="safwanislam2805@gmail.com">'
     + '<label for="loginPass">পাসওয়ার্ড</label>'
     + '<input type="password" id="loginPass" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">'
     + '<button class="btn" data-act="emailLogin">লগইন করুন</button>'
     + '<button class="btn secondary" data-act="emailSignup">নতুন অ্যাকাউন্ট খুলুন</button>'
     + '<button class="btn secondary" data-act="resetPass">পাসওয়ার্ড ভুলে গেছি</button>'
-    + '<p class="hint">নতুন অ্যাকাউন্ট খুললে ইমেইলে ভেরিফাই লিংক যাবে — লিংকে চাপ দিলেই কাজ শেষ।</p>'
+    + '<p class="hint">পাসওয়ার্ড দিয়ে ঢুকতে উপরের ইউটিউবের Gmail-টাই থাকবে — শুধু পাসওয়ার্ড লিখলেই হবে।</p>'
     + '</div>';
 }
 
