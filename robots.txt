@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://social-growix.pages.dev/sitemap.xml
