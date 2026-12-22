@@ -1977,7 +1977,8 @@
         name:{stringValue:review.name},
         service:{stringValue:review.service || ''},
         text:{stringValue:review.text},
-        stars:{integerValue:String(review.rating)},
+        rating:{integerValue:String(review.rating)},
+        date:{stringValue:review.date || ''},
         approved:{booleanValue:false},
         createdAt:{stringValue:review.createdAt || new Date().toISOString()}
       }})
