@@ -1328,7 +1328,7 @@
     <div class="order-layout">
       <form class="order-form" id="orderForm" novalidate>
         <h3 data-bn="অর্ডার করুন" data-en="Place an order">অর্ডার করুন</h3>
-        <p class="form-sub" data-bn="নিচের ঘরগুলো পূরণ করে অর্ডার জমা দিন। পেমেন্ট পরে বিকাশ/নগদে।" data-en="Fill in the fields below and submit. Pay later by bKash/Nagad.">নিচের ঘরগুলো পূরণ করে অর্ডার জমা দিন। পেমেন্ট পরে বিকাশ/নগদে।</p>
+        <p class="form-sub" data-bn="নিচের ঘরগুলো পূরণ করে অর্ডার জমা দিন। দাম নিশ্চিত হওয়ার পর Send Money করুন।" data-en="Fill in the fields below and submit. Send Money after the price is confirmed.">নিচের ঘরগুলো পূরণ করে অর্ডার জমা দিন। দাম নিশ্চিত হওয়ার পর Send Money করুন।</p>
         <div class="field">
           <label for="orderName" data-bn="আপনার নাম" data-en="Your name">আপনার নাম</label>
           <input type="text" id="orderName" maxlength="60" autocomplete="name" placeholder="যেমন: রহিম উদ্দিন">
@@ -1346,9 +1346,14 @@
           <label for="orderNote" data-bn="নোট (ঐচ্ছিক)" data-en="Note (optional)">নোট (ঐচ্ছিক)</label>
           <textarea id="orderNote" maxlength="600" placeholder="প্যাকেজ বা অন্য কিছু জানাতে চাইলে লিখুন…"></textarea>
         </div>
+        <div class="field">
+          <label for="orderTrx" data-bn="টাকা পাঠালে TrxID লিখুন (ঐচ্ছিক)" data-en="TrxID if you have sent money (optional)">টাকা পাঠালে TrxID লিখুন (ঐচ্ছিক)</label>
+          <input type="text" id="orderTrx" maxlength="30" autocomplete="off" placeholder="যেমন: 9HX7K2M4P1">
+        </div>
         <div style="background:rgba(46,224,111,.1);border:1px solid rgba(46,224,111,.45);border-radius:12px;padding:10px 12px;margin:4px 0 10px;text-align:center">
-          <div style="font-size:12px;opacity:.85">পেমেন্ট করুন — বিকাশ / নগদ / রকেট</div>
-          <div style="font-size:20px;font-weight:900;letter-spacing:1px">01753762481</div>
+          <div style="font-size:13px;font-weight:800">Send Money করুন — বিকাশ / নগদ / রকেট</div>
+          <div style="font-size:22px;font-weight:900;letter-spacing:1px">01753762481</div>
+          <div style="font-size:12px;opacity:.9">Payment অপশন নয় — দাম নিশ্চিত হওয়ার পর টাকা পাঠান</div>
         </div>
         <button class="order-submit" type="submit" id="orderSubmit" data-bn="অর্ডার জমা দিন" data-en="Submit order">অর্ডার জমা দিন</button>
         <p class="form-msg" id="orderMsg" aria-live="polite"></p>
@@ -1359,8 +1364,8 @@
         <ul>
           <li data-bn="আপনার অর্ডার সরাসরি আমাদের কাছে পৌঁছে যাবে।" data-en="Your order reaches us directly.">আপনার অর্ডার সরাসরি আমাদের কাছে পৌঁছে যাবে।</li>
           <li data-bn="আমরা আপনার দেওয়া নম্বরে WhatsApp-এ যোগাযোগ করে দাম নিশ্চিত করবো।" data-en="We will contact you on WhatsApp to confirm the price.">আমরা আপনার দেওয়া নম্বরে WhatsApp-এ যোগাযোগ করে দাম নিশ্চিত করবো।</li>
-          <li data-bn="বিকাশ / নগদ / রকেটে পেমেন্টের পর সার্ভিস চালু হয়ে যাবে।" data-en="After payment by bKash/Nagad/Rocket, your service starts.">বিকাশ / নগদ / রকেটে পেমেন্টের পর সার্ভিস চালু হয়ে যাবে।</li>
-          <li><b>পেমেন্ট নম্বর (বিকাশ / নগদ / রকেট):</b> <span style="font-size:15px;font-weight:800;letter-spacing:.5px">01753762481</span></li>
+          <li data-bn="দাম নিশ্চিত হওয়ার পর বিকাশ / নগদ / রকেটে Send Money করুন (Payment অপশন নয়), তারপর সার্ভিস চালু হয়ে যাবে।" data-en="After the price is confirmed, Send Money by bKash/Nagad/Rocket (not the Payment option), then your service starts.">দাম নিশ্চিত হওয়ার পর বিকাশ / নগদ / রকেটে Send Money করুন (Payment অপশন নয়), তারপর সার্ভিস চালু হয়ে যাবে।</li>
+          <li><b>Send Money নম্বর (বিকাশ / নগদ / রকেট):</b> <span style="font-size:15px;font-weight:800;letter-spacing:.5px">01753762481</span></li>
           <li data-bn="পাসওয়ার্ড কখনো চাওয়া হবে না।" data-en="We will never ask for your password.">পাসওয়ার্ড কখনো চাওয়া হবে না।</li>
         </ul>
       </div>
@@ -2073,14 +2078,18 @@
     return fetch(FIRESTORE_BASE + 'sgxOrderInbox', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({fields:{
-        name:{stringValue:order.name},
-        phone:{stringValue:order.phone},
-        service:{stringValue:order.service},
-        note:{stringValue:order.note || ''},
-        status:{stringValue:'new'},
-        createdAt:{stringValue:order.createdAt || new Date().toISOString()}
-      }})
+      body:JSON.stringify({fields:(function(){
+        var f = {
+          name:{stringValue:order.name},
+          phone:{stringValue:order.phone},
+          service:{stringValue:order.service},
+          note:{stringValue:order.note || ''},
+          status:{stringValue:'new'},
+          createdAt:{stringValue:order.createdAt || new Date().toISOString()}
+        };
+        if (order.trxid) f.trxid = {stringValue:order.trxid};
+        return f;
+      })()})
     }).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); });
   }
   function loadReviewInbox(){
@@ -2504,6 +2513,7 @@
   var orderPhone = document.getElementById('orderPhone');
   var orderService = document.getElementById('orderService');
   var orderNote = document.getElementById('orderNote');
+  var orderTrx = document.getElementById('orderTrx');
   var orderMsg = document.getElementById('orderMsg');
   var orderSubmit = document.getElementById('orderSubmit');
   var orderWaBtn = document.getElementById('orderWaBtn');
@@ -2527,6 +2537,7 @@
     var phone = orderPhone.value.trim();
     var service = orderService.value.trim();
     var note = orderNote.value.trim();
+    var trxid = orderTrx ? orderTrx.value.trim() : '';
     if (!name) {
       showOrderMsg(en ? 'Please write your name.' : 'আপনার নামটা লিখুন।', false);
       orderName.focus(); return;
@@ -2539,7 +2550,7 @@
       showOrderMsg(en ? 'Please write which service you want.' : 'কোন সার্ভিস নিতে চান, সেটা লিখুন।', false);
       orderService.focus(); return;
     }
-    var order = {name:name, phone:phone, service:service, note:note,
+    var order = {name:name, phone:phone, service:service, note:note, trxid:trxid,
       createdAt:new Date().toISOString()};
     orderSubmit.disabled = true;
     showOrderMsg(en ? 'Sending your order…' : 'অর্ডার পাঠানো হচ্ছে…', true);
