@@ -261,6 +261,9 @@ var inboxReviews = [];    /* sgxReviewInbox (অপেক্ষমাণ) */
 var inboxError = '';
 var inboxOrders = [];     /* sgxOrderInbox (নতুন অর্ডার) */
 var ordersError = '';
+var visitorStats = null;  /* {live, visits, pageviews} — sgxVisitors/sgxLive */
+var visitorsError = '';
+var visitorsLoading = false;
 var view = { name: 'loading' };
 var busy = false;
 
@@ -366,6 +369,41 @@ function loadOrders(){
   }).catch(function(err){
     inboxOrders = [];
     ordersError = bnError(err);
+  });
+}
+/* ===== ভিজিটর হিসাব (গোনা শুরু ২০২৬-১২-২৫ থেকে) =====
+   আজকের ডক sgxVisitors/<তারিখ> (বাংলাদেশ সময়), "এখন লাইভ" =
+   sgxLive-এ শেষ ২ মিনিটে heartbeat পাঠানো সেশন। */
+function sgxTodayKey(){
+  try {
+    return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Dhaka',
+      year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  } catch (err) {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+      + '-' + String(d.getDate()).padStart(2, '0');
+  }
+}
+function loadVisitors(){
+  if (visitorsLoading) return Promise.resolve();
+  visitorsLoading = true;
+  var today = sgxTodayKey();
+  var dayP = db.collection('sgxVisitors').doc(today).get().then(function(snap){
+    var d = snap.exists ? (snap.data() || {}) : {};
+    return { visits: Number(d.visits) || 0, pageviews: Number(d.pageviews) || 0 };
+  });
+  var since = new Date(Date.now() - 2 * 60 * 1000);
+  var liveP = db.collection('sgxLive')
+    .where('lastSeen', '>', firebase.firestore.Timestamp.fromDate(since))
+    .get().then(function(qs){ return qs.size; });
+  return Promise.all([dayP, liveP]).then(function(res){
+    visitorStats = { visits: res[0].visits, pageviews: res[0].pageviews, live: res[1] };
+    visitorsError = '';
+  }).catch(function(err){
+    visitorsError = bnError(err);
+  }).then(function(){
+    visitorsLoading = false;
+    if (view.name === 'visitors') render();
   });
 }
 function guardWrite(){
@@ -1077,19 +1115,30 @@ function previewHTML(){
     + '<p class="hint">দাম বা লেখা সেভ করার পর Refresh preview চাপলেই নতুনটা দেখা যাবে।</p>';
 }
 function visitorsHTML(){
-  return '<h1>Visitors · ভিজিটর</h1>'
+  var st = visitorStats;
+  function num(v){ return st ? String(v) : (visitorsLoading ? '…' : '—'); }
+  var h = '<h1>Visitors · ভিজিটর</h1>'
     + '<p class="sub">আপনার ওয়েবসাইটে কতজন ঢুকছে — এখানেই দেখবেন, অন্য কোথাও যেতে হবে না। এটা শুধু আপনার জন্য, সবাই দেখতে পাবে না।</p>'
     + bannersHTML()
     + '<div class="visitor-grid">'
-    + '<div class="visitor-card"><div class="num">—</div><div class="lbl">🟢 এখন লাইভ<br>ACTIVE NOW</div></div>'
-    + '<div class="visitor-card"><div class="num">—</div><div class="lbl">👥 আজকের ভিজিটর<br>TODAY</div></div>'
-    + '<div class="visitor-card"><div class="num">—</div><div class="lbl">📄 আজ পেজ দেখা<br>PAGE VIEWS</div></div>'
+    + '<div class="visitor-card"><div class="num">' + num(st && st.live) + '</div><div class="lbl">🟢 এখন লাইভ<br>ACTIVE NOW</div></div>'
+    + '<div class="visitor-card"><div class="num">' + num(st && st.visits) + '</div><div class="lbl">👥 আজকের ভিজিটর<br>TODAY</div></div>'
+    + '<div class="visitor-card"><div class="num">' + num(st && st.pageviews) + '</div><div class="lbl">📄 আজ পেজ দেখা<br>PAGE VIEWS</div></div>'
     + '</div>'
-    + '<button class="btn" data-act="refreshVisitors">↻ এখন আবার দেখুন · Refresh</button>'
-    + '<div class="card warn"><b style="font-size:17px">এখনো গোনা শুরু হয়নি</b>'
-    + '<p class="muted" style="margin:8px 0 0">ওয়েবসাইটে এখন ভিজিটর গোনার ব্যবস্থা বসানো নেই, তাই বানানো সংখ্যা দেখাচ্ছি না। '
-    + 'লাইভ করার ধাপে ওয়েবসাইটে গোনার ব্যবস্থা বসালে এখানে আসল সংখ্যা দেখা যাবে — '
-    + '"এখন লাইভ" মানে শেষ ৫ মিনিটে ওয়েবসাইটে ছিলেন।</p></div>';
+    + '<button class="btn" data-act="refreshVisitors">↻ এখন আবার দেখুন · Refresh</button>';
+  if (visitorsError) {
+    h += '<div class="card warn"><b style="font-size:17px">হিসাব আনা যায়নি</b>'
+      + '<p class="muted" style="margin:8px 0 0">' + esc(visitorsError)
+      + ' একটু পরে Refresh চাপুন।</p></div>';
+  } else if (!st && !visitorsLoading) {
+    h += '<div class="card warn"><b style="font-size:17px">হিসাব আনা হচ্ছে…</b></div>';
+  }
+  h += '<div class="card"><b style="font-size:17px">গোনা শুরু ২৫ ডিসেম্বর ২০২৬ থেকে</b>'
+    + '<p class="muted" style="margin:8px 0 0">এর আগের ভিজিটর গোনা হয়নি, তাই সংখ্যা আজ থেকে জমছে। '
+    + '"এখন লাইভ" মানে শেষ ২ মিনিটে ওয়েবসাইট খোলা রেখেছেন এমন মানুষ। '
+    + '"আজকের ভিজিটর" একই ফোন/ব্রাউজার থেকে দিনে একবারই গোনা হয়, '
+    + 'আর "আজ পেজ দেখা" প্রতিবার পেজ খুললেই বাড়ে।</p></div>';
+  return h;
 }
 var AVATAR_TEXT_KEYS = [
   ['welcomeBn', 'স্বাগতম লেখা (বাংলা)'], ['welcomeEn', 'স্বাগতম লেখা (ইংরেজি)'],
@@ -1192,6 +1241,7 @@ document.addEventListener('click', function(e){
   if (act === 'nav') {
     lastTab = btn.getAttribute('data-tab');
     go({ name: lastTab, sel: view.sel });
+    if (lastTab === 'visitors') loadVisitors();
   }
   else if (act === 'backTab') go({ name: lastTab, sel: view.sel });
   else if (act === 'pickPrice' || act === 'pickService') {
@@ -1235,7 +1285,8 @@ document.addEventListener('click', function(e){
     toast('প্রিভিউ আবার লোড হচ্ছে…');
   }
   else if (act === 'refreshVisitors') {
-    toast('ভিজিটর গোনার ব্যবস্থা এখনো বসানো হয়নি — লাইভ ধাপে বসালে এখানে আসল সংখ্যা আসবে।', true);
+    toast('ভিজিটরের হিসাব আনা হচ্ছে…');
+    loadVisitors();
   }
   else if (act === 'saveAvatar') {
     var backupAv = clone(DATA.settings);

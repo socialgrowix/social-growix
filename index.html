@@ -2092,6 +2092,65 @@
       })()})
     }).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); });
   }
+  /* ===== ভিজিটর গোনা (2026-12-25 থেকে) =====
+     পেজ খুললেই আজকের (বাংলাদেশ সময়) ডকে pageviews +1; একই ব্রাউজারে
+     দিনে একবার visits +1 (localStorage-এ তারিখ মনে রাখা হয়)।
+     "এখন লাইভ" বোঝাতে sgxLive-এ heartbeat যায় ~৪৫ সেকেন্ড পরপর।
+     অ্যাডমিন প্রিভিউর iframe-এ গোনা হয় না। ব্যর্থ হলে চুপচাপ —
+     সাইটের কিছুই আটকায় না, কাস্টমার কোনো এরর দেখে না। */
+  function sgxTodayKey(){
+    try {
+      return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Dhaka',
+        year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+    } catch (err) {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+        + '-' + String(d.getDate()).padStart(2, '0');
+    }
+  }
+  function countVisit(){
+    try {
+      if (!window.fetch) return;
+      if (window.self !== window.top) return; /* অ্যাডমিন প্রিভিউ iframe */
+      var today = sgxTodayKey();
+      var seenToday = false;
+      try { seenToday = localStorage.getItem('sgxVisitDate') === today; } catch (err) {}
+      var transforms = [{fieldPath:'pageviews', increment:{integerValue:'1'}}];
+      if (!seenToday) transforms.push({fieldPath:'visits', increment:{integerValue:'1'}});
+      fetch('https://firestore.googleapis.com/v1/projects/ameenghar-84bdb/databases/(default)/documents:commit', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({writes:[{transform:{
+          document:'projects/ameenghar-84bdb/databases/(default)/documents/sgxVisitors/' + today,
+          fieldTransforms:transforms
+        }}]})
+      }).then(function(r){
+        if (r.ok && !seenToday) {
+          try { localStorage.setItem('sgxVisitDate', today); } catch (err) {}
+        }
+      }).catch(function(){});
+      /* heartbeat — পেজ খোলা থাকলেই "এখন লাইভ" */
+      var liveId = '';
+      try { liveId = sessionStorage.getItem('sgxLiveId') || ''; } catch (err) {}
+      if (!/^[A-Za-z0-9]{16,40}$/.test(liveId)) {
+        liveId = '';
+        var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        for (var i = 0; i < 24; i++) liveId += chars.charAt(Math.floor(Math.random() * chars.length));
+        try { sessionStorage.setItem('sgxLiveId', liveId); } catch (err) {}
+      }
+      var beat = function(){
+        try {
+          fetch(FIRESTORE_BASE + 'sgxLive/' + liveId + '?updateMask.fieldPaths=lastSeen', {
+            method:'PATCH',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({fields:{lastSeen:{timestampValue:new Date().toISOString()}}})
+          }).catch(function(){});
+        } catch (err) {}
+      };
+      beat();
+      setInterval(beat, 45000);
+    } catch (err) {}
+  }
   function loadReviewInbox(){
     if (!cloudUser) return;
     cloudIdToken().then(function(tok){
@@ -2311,6 +2370,7 @@
   renderAll();
   loadCloudSite();
   restoreCloudSession();
+  countVisit();
 
   /* ===== View Plans ডায়ালগ: ডিসক্রিপশন + কী কী পাবেন + প্যাকেজ ও WhatsApp অর্ডার ===== */
   var plansOverlay = document.getElementById('plansOverlay');
