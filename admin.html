@@ -14,22 +14,33 @@
     --green:#2ee06f; --cyan:#00c2d1; --blue:#2f8bff; --purple:#7b3cff;
     --grad:linear-gradient(92deg,#2ee06f,#00c2d1 45%,#2f8bff 72%,#7b3cff);
     --danger:#ff5470; --warn:#ffb020;
+    --headerbg:rgba(4,6,26,.92); --navbg:rgba(8,12,40,.97);
+    --bodybg:radial-gradient(700px 380px at 95% -5%,rgba(0,194,209,.16),transparent 65%),
+               radial-gradient(700px 420px at -10% 30%,rgba(123,60,255,.18),transparent 65%),var(--bg);
+  }
+  html[data-theme="light"]{
+    --bg:#eef1fb; --surface:#ffffff; --surface2:#f2f5ff;
+    --ink:#101736; --muted:#5a6690; --line:#dde3f5;
+    --green:#0a8a44; --cyan:#007a8a; --blue:#1f6fe0; --purple:#6a2fe0;
+    --danger:#d61c4e; --warn:#b96a00;
+    --headerbg:rgba(255,255,255,.94); --navbg:rgba(255,255,255,.98);
+    --bodybg:radial-gradient(700px 380px at 95% -5%,rgba(0,194,209,.14),transparent 65%),
+               radial-gradient(700px 420px at -10% 30%,rgba(123,60,255,.12),transparent 65%),var(--bg);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    background:radial-gradient(700px 380px at 95% -5%,rgba(0,194,209,.16),transparent 65%),
-               radial-gradient(700px 420px at -10% 30%,rgba(123,60,255,.18),transparent 65%),var(--bg);
+    background:var(--bodybg);
     color:var(--ink); font-family:"Noto Sans Bengali",system-ui,sans-serif;
     font-size:16px; line-height:1.6; min-height:100vh;
-    padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));
+    padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));
   }
   .wrap{max-width:760px;margin:0 auto;padding:0 14px}
-  header{position:sticky;top:0;z-index:50;background:rgba(4,6,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .head-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+  header{position:sticky;top:0;z-index:50;background:var(--headerbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .head-in{display:flex;align-items:center;gap:9px;padding:12px 14px}
   .logo-badge{width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:900;color:#04140a;font-size:19px;flex:none}
   .head-title{flex:1;min-width:0}
-  .head-title b{font-size:18px;display:block;line-height:1.25}
+  .head-title b{font-size:16.5px;display:block;line-height:1.25;white-space:nowrap}
   .head-title b .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .head-title small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   h1{font-size:24px;margin:20px 0 6px;line-height:1.35}
@@ -121,18 +132,86 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   .center{text-align:center}
   .logout{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;
-    font-weight:800;font-size:15px;padding:10px 16px;min-height:46px;flex:none}
+    font-weight:800;font-size:14.5px;padding:10px 12px;min-height:46px;flex:none}
   .hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+  /* ===== নতুন সাজানো: ড্যাশবোর্ড, বটম নেভ, লোগো গ্রিড ===== */
+  .theme-btn{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;
+    font-weight:800;font-size:14px;padding:9px 14px;min-height:44px;flex:none}
+  #bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--navbg);
+    border-top:1px solid var(--line);backdrop-filter:blur(10px);
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  .nav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(9,1fr)}
+  .nav-btn{position:relative;background:none;border:0;color:var(--muted);font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 7px;min-height:58px}
+  .nav-btn .ni{font-size:19px;line-height:1.15}
+  .nav-btn .nl{font-size:10px;font-weight:800;line-height:1.1}
+  .nav-btn.on{color:var(--purple)}
+  .nav-btn.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--grad)}
+  .nav-badge{position:absolute;top:3px;right:calc(50% - 19px);min-width:18px;height:18px;padding:0 5px;
+    border-radius:999px;background:var(--danger);color:#fff;font-size:11px;font-weight:900;
+    display:grid;place-items:center}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .stat-card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);
+    border-radius:18px;padding:16px;text-align:left;color:var(--ink);font-family:inherit;width:100%}
+  .stat-card .num{font-size:32px;font-weight:900;line-height:1.15;
+    background:linear-gradient(92deg,#e0218a,#7b3cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  html[data-theme="dark"] .stat-card .num{background:var(--grad);-webkit-background-clip:text;background-clip:text}
+  .stat-card .lbl{font-size:12.5px;font-weight:900;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+  .stat-card.wide{grid-column:1/-1}
+  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  .quick-btn{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:14px;
+    min-height:56px;font-weight:800;font-size:15.5px;padding:12px 10px;font-family:inherit}
+  .quick-btn:active{transform:scale(.985)}
+  .logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .logo-tile{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;color:var(--ink);
+    font-family:inherit;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:104px}
+  .logo-tile.sel{border-color:var(--purple);box-shadow:0 0 0 2px var(--purple) inset}
+  .logo-tile .tile-img{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;
+    padding:6px;box-shadow:0 4px 14px rgba(16,23,54,.14);overflow:hidden}
+  .logo-tile .tile-img img{width:100%;height:100%;object-fit:contain;display:block}
+  .logo-tile .tile-ic{width:46px;height:46px;border-radius:12px;background:var(--grad);color:#04140a;
+    display:grid;place-items:center;font-size:22px;font-weight:900}
+  .logo-tile .tile-name{font-size:12.5px;font-weight:800;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+  .logo-tile .tile-price{font-size:11.5px;font-weight:800;color:var(--green);line-height:1.2;text-align:center}
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .card-tile{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+  .card-tile .poster-btn{display:block;width:100%;border:0;padding:0;background:#060b28;cursor:pointer}
+  .card-tile .poster-btn img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .card-tile .poster-fallback{aspect-ratio:1/1;display:grid;place-items:center;padding:10px;text-align:center;
+    color:#fff;font-weight:900;font-size:14px;background:linear-gradient(150deg,#0a1440,#1d2a6e)}
+  .card-tile .ct-body{padding:8px 9px 10px}
+  .card-tile .ct-name{font-size:12.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  .card-tile .ct-price{font-size:12px;font-weight:900;color:var(--green)}
+  .stock-btn{width:100%;margin-top:7px;border-radius:10px;min-height:38px;font-family:inherit;
+    font-weight:900;font-size:12.5px;border:1.5px solid rgba(10,138,68,.55);
+    background:rgba(46,224,111,.14);color:var(--green)}
+  .stock-btn.out{border-color:rgba(214,28,78,.55);background:rgba(255,84,112,.12);color:var(--danger)}
+  .attn-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;
+    border-top:1px solid var(--line);color:var(--ink);font-family:inherit;padding:13px 2px;font-size:15.5px;font-weight:700}
+  .attn-btn:first-of-type{border-top:0}
+  .row .btn{text-align:center}
+  .preview-frame{width:100%;height:64vh;border:1.5px solid var(--line);border-radius:18px;background:#fff}
+  .visitor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .visitor-card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);
+    border-radius:18px;padding:16px 8px;text-align:center}
+  .visitor-card .num{font-size:30px;font-weight:900;color:var(--muted);line-height:1.15}
+  .visitor-card .lbl{font-size:12px;font-weight:900;color:var(--muted);line-height:1.45}
+  .editor-anchor{scroll-margin-top:84px}
 </style>
 </head>
 <body>
+<script>
+try{ document.documentElement.setAttribute('data-theme', localStorage.getItem('sgxAdminTheme') || 'light'); }
+catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+</script>
 <header>
   <div class="wrap head-in">
     <div class="logo-badge">S</div>
     <div class="head-title">
-      <b>Social <span class="grad">Growix</span> অ্যাডমিন</b>
+      <b>Social <span class="grad">Growix</span></b>
       <small id="headSub">লোড হচ্ছে…</small>
     </div>
+    <button class="theme-btn" id="themeBtn" type="button">🌙 Dark</button>
     <button class="logout" id="logoutBtn" style="display:none">বের হোন</button>
   </div>
 </header>
@@ -142,6 +221,7 @@
   <p class="center muted">একটু অপেক্ষা করুন…</p>
 </main>
 
+<nav id="bottomNav" style="display:none" aria-label="অ্যাডমিন মেনু"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="modal" role="dialog" aria-modal="true"></div>
 
@@ -443,38 +523,50 @@ function loginHTML(){
 }
 
 /* ===== ভিউ: হোম ===== */
+function priceSetCount(){
+  return DATA.services.filter(function(s){ return s.offer && s.offer !== WA_PRICE; }).length;
+}
+function noPriceServices(){
+  return DATA.services.filter(function(s){ return !s.offer || s.offer === WA_PRICE; });
+}
 function homeHTML(){
-  var h = '<h1>কী বদলাতে চান, বস?</h1>'
-    + '<p class="sub">ক্যাটাগরিতে চাপ দিলে তার সার্ভিসগুলো আসবে। সার্ভিসে চাপ দিলে দাম-লেখা বদলানো যাবে।</p>'
+  var live = DATA.services.filter(function(s){ return s.stock; }).length;
+  var noPrice = noPriceServices();
+  var h = '<h1>আসসালামু আলাইকুম, বস 👋</h1>'
+    + '<p class="sub">Social Growix — এখানে যা সেভ করবেন, সাথে সাথে ওয়েবসাইটে দেখা যাবে।</p>'
     + bannersHTML()
-    + '<label for="homeSearch">সার্ভিস খুঁজুন</label>'
-    + '<input type="text" id="homeSearch" placeholder="যেমন: ChatGPT, Netflix, Facebook…" value="' + esc(view.q || '') + '">'
-    + '<div id="searchResults">' + searchResultsHTML(view.q || '') + '</div>'
-    + '<h2>ক্যাটাগরি (' + DATA.categories.length + 'টি)</h2>';
-  DATA.categories.forEach(function(cat){
-    var n = servicesOf(cat.id).length;
-    h += '<button class="cat-card" data-act="openCat" data-id="' + esc(cat.id) + '">'
-      + '<span class="cat-ic">' + esc((cat.nameBn || cat.nameEn || '?').trim().charAt(0)) + '</span>'
-      + '<span class="cat-txt"><b>' + esc(cat.nameBn) + '</b>'
-      + '<small>' + esc(cat.nameEn) + ' • ' + n + 'টি সার্ভিস</small></span>'
-      + '<span class="arr">›</span></button>';
-  });
-  h += '<button class="btn secondary" data-act="newCat">＋ নতুন ক্যাটাগরি যোগ করুন</button>'
-    + '<h2>আরো</h2>'
-    + '<button class="cat-card" data-act="openSettings">'
-    + '<span class="cat-ic">⚙</span><span class="cat-txt"><b>সেটিংস</b>'
-    + '<small>WhatsApp নম্বর, সাইটের লেখা, ধাপ ও প্রশ্ন-উত্তর</small></span><span class="arr">›</span></button>'
-    + '<button class="cat-card" data-act="openOrders">'
-    + '<span class="cat-ic">🛒</span><span class="cat-txt"><b>অর্ডার</b>'
-    + '<small>ওয়েবসাইটের ফর্ম থেকে আসা অর্ডার'
-    + (inboxOrders.length ? ' • <span class="pill warn">নতুন ' + inboxOrders.length + 'টি</span>' : '')
-    + '</small></span><span class="arr">›</span></button>'
-    + '<button class="cat-card" data-act="openReviews">'
-    + '<span class="cat-ic">★</span><span class="cat-txt"><b>রিভিউ</b>'
-    + '<small>অনুমোদিত ' + approvedReviews.length + 'টি'
-    + (inboxReviews.length ? ' • <span class="pill warn">নতুন ' + inboxReviews.length + 'টি অপেক্ষায়</span>' : '')
-    + '</small></span><span class="arr">›</span></button>'
-    + '<p class="hint center" style="margin-top:22px">মোট ' + DATA.services.length + 'টি সার্ভিস • সেভ করলেই সাইটে দেখা যাবে</p>';
+    + '<div class="stat-grid">'
+    + '<button class="stat-card" data-act="nav" data-tab="cards"><span class="num">' + DATA.services.length + '</span><br><span class="lbl">মোট কার্ড / সার্ভিস</span></button>'
+    + '<button class="stat-card" data-act="nav" data-tab="cards"><span class="num">' + live + '</span><br><span class="lbl">লাইভ (Stock আছে)</span></button>'
+    + '<button class="stat-card" data-act="nav" data-tab="prices"><span class="num">' + priceSetCount() + '/' + DATA.services.length + '</span><br><span class="lbl">দাম বসানো</span></button>'
+    + '<button class="stat-card" data-act="nav" data-tab="reviews"><span class="num">' + inboxReviews.length + '</span><br><span class="lbl">রিভিউ অপেক্ষমাণ</span></button>'
+    + '<button class="stat-card wide" data-act="nav" data-tab="orders"><span class="num">' + inboxOrders.length + '</span><br><span class="lbl">নতুন অর্ডার (TrxID সহ)</span></button>'
+    + '</div>'
+    + '<h2>Quick actions · তাড়াতাড়ি কাজ</h2>'
+    + '<div class="quick-grid">'
+    + '<button class="quick-btn" data-act="nav" data-tab="prices">$ দাম বসান</button>'
+    + '<button class="quick-btn" data-act="newSvc" data-id="main">＋ কার্ড যোগ করুন</button>'
+    + '<button class="quick-btn" data-act="nav" data-tab="reviews">★ রিভিউ দেখুন</button>'
+    + '<button class="quick-btn" data-act="nav" data-tab="services">☰ সার্ভিসের দাম</button>'
+    + '<button class="quick-btn" data-act="nav" data-tab="orders">🛒 অর্ডার দেখুন</button>'
+    + '<button class="quick-btn" data-act="nav" data-tab="visitors">📊 Visitors</button>'
+    + '<button class="quick-btn" data-act="nav" data-tab="avatar">🎭 Avatar ও Intro</button>'
+    + '<button class="quick-btn" data-act="openSettings">⚙ সেটিংস</button>'
+    + '</div>'
+    + '<button class="btn" data-act="nav" data-tab="preview">👁 Preview website · ওয়েবসাইট দেখুন</button>'
+    + '<h2>Needs attention · খেয়াল করুন</h2><div class="card">';
+  var attn = '';
+  if (inboxOrders.length) attn += '<button class="attn-btn" data-act="nav" data-tab="orders">🛒 <span>' + inboxOrders.length + 'টি নতুন অর্ডার এসেছে — দেখুন</span><span class="arr">›</span></button>';
+  if (inboxReviews.length) attn += '<button class="attn-btn" data-act="nav" data-tab="reviews">★ <span>' + inboxReviews.length + 'টি রিভিউ অনুমোদনের অপেক্ষায়</span><span class="arr">›</span></button>';
+  if (noPrice.length) {
+    attn += '<p class="muted" style="margin:4px 0 2px">💰 ' + noPrice.length + 'টি সার্ভিসের দাম বসানো নেই (কার্ডে "দাম WhatsApp-এ" দেখায়)। নামে টিপ দিলে দাম বসাতে পারবেন:</p>';
+    noPrice.forEach(function(svc){
+      attn += '<button class="attn-btn" data-act="openSvc" data-id="' + esc(svc.uid) + '"><span style="flex:1">' + esc(svc.name) + '</span><span class="arr">›</span></button>';
+    });
+  }
+  if (!attn) attn = '<p class="muted" style="margin:4px 0">✓ সব ঠিক আছে — নতুন অর্ডার, অপেক্ষমাণ রিভিউ বা দাম-ছাড়া সার্ভিস নেই।</p>';
+  h += attn + '</div>'
+    + '<p class="hint center" style="margin-top:18px">নিচের মেনু থেকে প্রতিটা অংশ আলাদা করে খুলতে পারবেন</p>';
   return h;
 }
 function searchResultsHTML(q){
@@ -497,7 +589,7 @@ function categoryHTML(catId){
   var cat = catById(catId);
   if (!cat) return homeHTML();
   var items = servicesOf(catId);
-  var h = '<button class="back" data-act="home">‹ পিছনে</button>'
+  var h = '<button class="back" data-act="nav" data-tab="services">‹ পিছনে</button>'
     + '<h1>' + esc(cat.nameBn) + '</h1>'
     + '<p class="sub">' + esc(cat.nameEn) + ' • ' + items.length + 'টি সার্ভিস। যেটা বদলাতে চান, তাতে চাপ দিন।</p>'
     + bannersHTML();
@@ -532,7 +624,7 @@ function optionsHTML(list, current, emptyLabel){
 function planRowHTML(pl, i){
   return '<div class="plan-box" data-plan-row>'
     + '<div class="plan-head"><b>প্যাকেজ ' + (i + 1) + '</b>'
-    + '<button type="button" class="del-plan" data-act="delPlan" data-i="' + i + '">মুছুন</button></div>'
+    + '<button type="button" class="del-plan" data-act="' + (view.name === 'prices' || view.name === 'services' ? 'delPlanInline' : 'delPlan') + '" data-mode="' + view.name + '" data-i="' + i + '">মুছুন</button></div>'
     + '<label>প্যাকেজের নাম</label>'
     + '<input type="text" data-plan="t" value="' + esc(pl.t) + '" placeholder="যেমন: Shared — ১ মাস">'
     + '<div class="grid2"><div><label>দাম (টাকা)<small>খালি রাখলে "দাম WhatsApp-এ"</small></label>'
@@ -565,7 +657,7 @@ function serviceHTML(uid, draft){
   var isNew = !serviceByUid(s.uid);
   var posterOpts = [''];
   for (var i = 1; i <= 39; i++) posterOpts.push('card-' + ('0' + i).slice(-2));
-  var h = '<button class="back" data-act="openCat" data-id="' + esc(s.catId) + '">‹ পিছনে</button>'
+  var h = '<button class="back" data-act="backTab">‹ পিছনে</button>'
     + '<h1>' + (isNew ? 'নতুন সার্ভিস' : esc(s.name)) + '</h1>'
     + '<p class="sub">বদলে নিচে বড় সবুজ বাটনে সেভ চাপুন। সেভ হলেই সাইটে দেখা যাবে।</p>'
     + bannersHTML()
@@ -607,7 +699,9 @@ function serviceHTML(uid, draft){
     + '</div>'
     + '<button class="btn" data-act="saveSvc" data-id="' + esc(s.uid) + '">✓ সেভ করুন</button>';
   if (!isNew) {
-    h += '<button class="btn danger" data-act="delSvc" data-id="' + esc(s.uid) + '">এই সার্ভিস মুছে ফেলুন</button>';
+    h += '<div class="row"><button class="btn small secondary" data-act="moveSvc" data-dir="-1" data-id="' + esc(s.uid) + '">↑ কার্ড আগে নিন</button>'
+      + '<button class="btn small secondary" data-act="moveSvc" data-dir="1" data-id="' + esc(s.uid) + '">↓ কার্ড পরে নিন</button></div>'
+      + '<button class="btn danger" data-act="delSvc" data-id="' + esc(s.uid) + '">এই সার্ভিস মুছে ফেলুন</button>';
   }
   return h;
 }
@@ -679,6 +773,10 @@ function settingsHTML(){
     + '<label for="setWa">নম্বর<small>দেশের কোডসহ, শুধু সংখ্যা। যেমন: 8801350323800</small></label>'
     + '<input type="tel" inputmode="numeric" id="setWa" value="' + esc(st.wa) + '">'
     + '<p class="hint">সব অর্ডার বাটন এই নম্বরেই যাবে।</p></div>'
+    + '<div class="card warn"><b style="font-size:18px">পেমেন্ট নম্বর (বিকাশ / নগদ / রকেট)</b>'
+    + '<p class="muted" style="margin:8px 0 0">অর্ডার ফর্মে এখন <b>01753762481</b> নম্বরে Send Money করতে বলা আছে। '
+    + 'এই নম্বরটা এখন ওয়েবসাইটের কোডে বসানো, তাই এখান থেকে বদলানো যাবে না — বদলাতে হলে লাইভ ধাপে কোডে বসাতে হবে, '
+    + 'তারপর এখান থেকেই বদলানো যাবে।</p></div>'
     + '<h2>সাইটের লেখা</h2><div class="card">';
   TEXT_LABELS.forEach(function(pair){
     var key = pair[0];
@@ -847,19 +945,210 @@ function saveApprovedReviews(msg){
 }
 
 
+
+/* ===== নতুন সাজানো: আলাদা আলাদা স্ক্রিন ===== */
+var SUB_CATS = ['ai-tools', 'editing', 'streaming', 'productivity'];
+var lastTab = 'home';
+var SITE_URL = 'https://social-growix.pages.dev/';
+function isSubSvc(svc){ return SUB_CATS.indexOf(svc.catId) >= 0; }
+function subServices(){ return DATA.services.filter(isSubSvc); }
+function mainServices(){ return DATA.services.filter(function(svc){ return !isSubSvc(svc); }); }
+var ICON_GLYPH = { globe:'🌐', shield:'🛡️', chart:'📈', telegram:'✈️', x:'𝕏', page:'📄',
+  money:'💰', spark:'✨', vpn:'🔒', crown:'👑', people:'👥', play:'▶️', tv:'📺', briefcase:'💼' };
+function tileImgHTML(svc){
+  if (svc.logo) return '<span class="tile-img"><img src="' + SITE_URL + 'assets/logos/' + esc(svc.logo) + '.svg" alt="" loading="lazy"></span>';
+  return '<span class="tile-ic">' + (ICON_GLYPH[svc.icon] || '✨') + '</span>';
+}
+function logoTileHTML(svc, act, selUid){
+  return '<button class="logo-tile' + (svc.uid === selUid ? ' sel' : '') + '" data-act="' + act + '" data-id="' + esc(svc.uid) + '">'
+    + tileImgHTML(svc)
+    + '<span class="tile-name">' + esc(svc.name) + '</span>'
+    + '<span class="tile-price">' + esc(svc.offer) + (svc.stock ? '' : ' · Stock নেই') + '</span>'
+    + '</button>';
+}
+function collectInline(mode){
+  var base = clone(serviceByUid(view.sel) || {});
+  var offerRaw = $('inOffer').value.trim();
+  base.offer = numberToOffer(offerRaw === '' ? '' : Number(offerRaw));
+  base.official = $('inOfficial').value.trim();
+  if (mode === 'services') {
+    base.stock = $('inStock').checked;
+    base.desc = $('inDesc').value.trim();
+    base.points = $('inPoints').value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+  base.plans = readPlansFromForm();
+  return base;
+}
+function inlineEditorHTML(mode){
+  var svc = (view.draftSvc && view.draftSvc.uid === view.sel) ? view.draftSvc : serviceByUid(view.sel);
+  if (!svc) return '<div class="card center muted">উপরের লোগোতে টিপ দিন — সেই কার্ডের দাম ও প্ল্যান এখানে খুলবে।</div>';
+  var h = '<div class="card editor-anchor" id="inlineEditor">'
+    + '<b style="font-size:19px">' + esc(svc.name) + '</b>'
+    + '<div class="grid2"><div>'
+    + '<label for="inOffer">Offer Price (টাকা)<small>খালি রাখলে "দাম WhatsApp-এ" দেখাবে</small></label>'
+    + '<input type="number" inputmode="numeric" id="inOffer" value="' + offerToNumber(svc.offer) + '" placeholder="যেমন: 599">'
+    + '</div><div>'
+    + '<label for="inOfficial">Official Price<small>কাটা দাম, না থাকলে খালি</small></label>'
+    + '<input type="text" id="inOfficial" value="' + esc(svc.official || '') + '" placeholder="যেমন: ৳999">'
+    + '</div></div>';
+  if (mode === 'services') {
+    h += '<label>Stock আছে কিনা</label>'
+      + '<div class="switch-row"><span class="grow"><b id="inStockLabel">' + (svc.stock ? 'In Stock — বিক্রি হচ্ছে' : 'Stock নেই — বিক্রি বন্ধ') + '</b>'
+      + '<small>বন্ধ করলে কার্ডে "এখন Stock নেই" দেখাবে।</small></span>'
+      + '<span class="switch"><input type="checkbox" id="inStock"' + (svc.stock ? ' checked' : '') + '><span class="track"></span></span></div>'
+      + '<label for="inDesc">বিবরণ</label><textarea id="inDesc">' + esc(svc.desc || '') + '</textarea>'
+      + '<label for="inPoints">কী কী পাবেন<small>প্রতি লাইনে একটা করে</small></label>'
+      + '<textarea id="inPoints">' + esc((svc.points || []).join('\n')) + '</textarea>';
+  }
+  h += '<h2 style="font-size:18px">প্যাকেজ ও দাম (View Plans)</h2>'
+    + '<div id="planRows">' + (svc.plans || []).map(planRowHTML).join('') + '</div>'
+    + '<button class="btn secondary" data-act="addPlanInline" data-mode="' + mode + '">＋ আরেকটা প্যাকেজ যোগ করুন</button>'
+    + '<button class="btn" data-act="saveInline" data-mode="' + mode + '">✓ সেভ করুন</button>'
+    + '<button class="btn secondary" data-act="openSvc" data-id="' + esc(svc.uid) + '">সব বদলান (নাম, ছবি, স্টক, মুছা…)</button>'
+    + '</div>';
+  return h;
+}
+function pricesHTML(){
+  var items = subServices();
+  var h = '<h1>Offer prices</h1>'
+    + '<p class="sub">সাবস্ক্রিপশনের লোগোতে টিপ দিন — নিচে সেই কার্ডের দাম, প্ল্যান ও বিবরণ খুলবে। দাম টাকায় লিখে Save করুন; খালি রাখলে "দাম WhatsApp-এ" দেখাবে।</p>'
+    + bannersHTML()
+    + '<h2>সাবস্ক্রিপশনের লোগোতে টিপ দিন (' + items.length + 'টি)</h2>'
+    + '<div class="logo-grid">'
+    + items.map(function(svc){ return logoTileHTML(svc, 'pickPrice', view.sel); }).join('')
+    + '</div>'
+    + inlineEditorHTML('prices');
+  return h;
+}
+function servicesHTML(){
+  var items = mainServices();
+  var h = '<h1>Service prices</h1>'
+    + '<p class="sub">সার্ভিসের লোগোতে টিপ দিন — নিচে সেই সার্ভিসের দাম, প্যাকেজ, বিবরণ ও Stock কন্ট্রোল খুলবে।</p>'
+    + bannersHTML()
+    + '<h2>সার্ভিসের লোগোতে টিপ দিন (' + items.length + 'টি)</h2>'
+    + '<div class="logo-grid">'
+    + items.map(function(svc){ return logoTileHTML(svc, 'pickService', view.sel); }).join('')
+    + '</div>'
+    + inlineEditorHTML('services')
+    + '<h2>ক্যাটাগরি (' + DATA.categories.length + 'টি)</h2>';
+  DATA.categories.forEach(function(cat){
+    h += '<button class="cat-card" data-act="openCat" data-id="' + esc(cat.id) + '">'
+      + '<span class="cat-ic">' + (ICON_GLYPH[cat.icon] || esc((cat.nameBn || '?').charAt(0))) + '</span>'
+      + '<span class="cat-txt"><b>' + esc(cat.nameBn) + '</b>'
+      + '<small>' + esc(cat.nameEn) + ' • ' + servicesOf(cat.id).length + 'টি সার্ভিস</small></span>'
+      + '<span class="arr">›</span></button>';
+  });
+  h += '<button class="btn secondary" data-act="newCat">＋ নতুন ক্যাটাগরি যোগ করুন</button>';
+  return h;
+}
+function cardsHTML(){
+  var h = '<h1>Cards · সব কার্ড</h1>'
+    + '<p class="sub">মোট ' + DATA.services.length + 'টি কার্ড। ছবিতে টিপ দিলে সব বদলানো যাবে; নিচের বাটনে Stock অন/অফ হবে সাথে সাথে।</p>'
+    + bannersHTML()
+    + '<label for="homeSearch">কার্ড খুঁজুন</label>'
+    + '<input type="text" id="homeSearch" placeholder="যেমন: ChatGPT, Netflix, Facebook…" value="' + esc(view.q || '') + '">'
+    + '<div id="searchResults">' + searchResultsHTML(view.q || '') + '</div>'
+    + '<button class="btn" data-act="newSvc" data-id="main">＋ নতুন কার্ড যোগ করুন</button>'
+    + '<div class="card-grid">';
+  DATA.services.forEach(function(svc){
+    h += '<div class="card-tile">'
+      + '<button class="poster-btn" data-act="openSvc" data-id="' + esc(svc.uid) + '" aria-label="' + esc(svc.name) + '">'
+      + (svc.poster
+          ? '<img src="' + SITE_URL + 'assets/posters/' + esc(svc.poster) + '.jpg" alt="" loading="lazy">'
+          : '<span class="poster-fallback">' + esc(svc.name) + '</span>')
+      + '</button>'
+      + '<div class="ct-body"><div class="ct-name">' + esc(svc.name) + '</div>'
+      + '<div class="ct-price">' + esc(svc.offer) + '</div>'
+      + '<button class="stock-btn' + (svc.stock ? '' : ' out') + '" data-act="toggleStock" data-id="' + esc(svc.uid) + '">'
+      + (svc.stock ? '● In Stock' : '○ Stock নেই') + '</button>'
+      + '</div></div>';
+  });
+  h += '</div>';
+  return h;
+}
+function previewHTML(){
+  return '<h1>Website preview</h1>'
+    + '<p class="sub">আপনার লাইভ ওয়েবসাইটটা এখানেই দেখুন, অ্যাডমিন ছাড়তে হবে না।</p>'
+    + bannersHTML()
+    + '<div class="row"><button class="btn small" data-act="refreshPreview">↻ Refresh preview</button>'
+    + '<a class="btn small secondary" style="text-decoration:none" target="_blank" rel="noopener" href="' + SITE_URL + '">Open full website</a></div>'
+    + '<div style="height:12px"></div>'
+    + '<iframe class="preview-frame" id="sitePreview" src="' + SITE_URL + '" title="Social Growix ওয়েবসাইট প্রিভিউ"></iframe>'
+    + '<p class="hint">দাম বা লেখা সেভ করার পর Refresh preview চাপলেই নতুনটা দেখা যাবে।</p>';
+}
+function visitorsHTML(){
+  return '<h1>Visitors · ভিজিটর</h1>'
+    + '<p class="sub">আপনার ওয়েবসাইটে কতজন ঢুকছে — এখানেই দেখবেন, অন্য কোথাও যেতে হবে না। এটা শুধু আপনার জন্য, সবাই দেখতে পাবে না।</p>'
+    + bannersHTML()
+    + '<div class="visitor-grid">'
+    + '<div class="visitor-card"><div class="num">—</div><div class="lbl">🟢 এখন লাইভ<br>ACTIVE NOW</div></div>'
+    + '<div class="visitor-card"><div class="num">—</div><div class="lbl">👥 আজকের ভিজিটর<br>TODAY</div></div>'
+    + '<div class="visitor-card"><div class="num">—</div><div class="lbl">📄 আজ পেজ দেখা<br>PAGE VIEWS</div></div>'
+    + '</div>'
+    + '<button class="btn" data-act="refreshVisitors">↻ এখন আবার দেখুন · Refresh</button>'
+    + '<div class="card warn"><b style="font-size:17px">এখনো গোনা শুরু হয়নি</b>'
+    + '<p class="muted" style="margin:8px 0 0">ওয়েবসাইটে এখন ভিজিটর গোনার ব্যবস্থা বসানো নেই, তাই বানানো সংখ্যা দেখাচ্ছি না। '
+    + 'লাইভ করার ধাপে ওয়েবসাইটে গোনার ব্যবস্থা বসালে এখানে আসল সংখ্যা দেখা যাবে — '
+    + '"এখন লাইভ" মানে শেষ ৫ মিনিটে ওয়েবসাইটে ছিলেন।</p></div>';
+}
+var AVATAR_TEXT_KEYS = [
+  ['welcomeBn', 'স্বাগতম লেখা (বাংলা)'], ['welcomeEn', 'স্বাগতম লেখা (ইংরেজি)'],
+  ['slide2SubBn', 'ইনট্রো ২য় লেখা (বাংলা)'], ['slide2SubEn', 'ইনট্রো ২য় লেখা (ইংরেজি)'],
+  ['orderLineBn', 'অর্ডারের লাইন (বাংলা)'], ['orderLineEn', 'অর্ডারের লাইন (ইংরেজি)']
+];
+function avatarHTML(){
+  var texts = DATA.settings.texts || {};
+  var h = '<h1>Avatar &amp; Intro</h1>'
+    + '<p class="sub">ওয়েবসাইট খুললেই যে ইনট্রো অ্যানিমেশন ও মাইক ভয়েস আসে, তার লেখাগুলো এখান থেকে বদলাতে পারবেন। সেভ করলেই সাইটে দেখা যাবে।</p>'
+    + bannersHTML()
+    + '<a class="btn secondary" style="text-decoration:none" target="_blank" rel="noopener" href="' + SITE_URL + '">👁 ওয়েবসাইটে ইনট্রোটা দেখুন</a>'
+    + '<div class="card"><b style="font-size:18px">ইনট্রোর লেখা</b>';
+  AVATAR_TEXT_KEYS.forEach(function(pair){
+    h += '<label for="av_' + pair[0] + '">' + esc(pair[1]) + '</label>'
+      + '<textarea id="av_' + pair[0] + '" style="min-height:64px">' + esc(texts[pair[0]] || '') + '</textarea>';
+  });
+  h += '</div><button class="btn" data-act="saveAvatar">✓ সেভ করুন</button>'
+    + '<div class="card warn"><b style="font-size:17px">যা এখান থেকে বদলানো যাবে না</b>'
+    + '<p class="muted" style="margin:8px 0 0">মাইক বাটনের ভয়েস ফাইল, ইনট্রোর অ্যানিমেশন আর লোগোর ছবি ওয়েবসাইটের কোডে বসানো আছে। '
+    + 'ওগুলো বদলাতে হলে লাইভ ধাপে জাম্বুকে দিয়ে নতুন ফাইল বসাতে হবে — এখান থেকে শুধু লেখা বদলানো যাবে।</p></div>';
+  return h;
+}
+var NAV_TABS = [
+  ['home', '⌂', 'Home'], ['preview', '👁', 'Preview'], ['prices', '$', 'Prices'],
+  ['services', '☰', 'Services'], ['cards', '▦', 'Cards'], ['orders', '🛒', 'Orders'],
+  ['reviews', '★', 'Reviews'], ['visitors', '📊', 'Visitors'], ['avatar', '🎭', 'Avatar']
+];
+function navHTML(){
+  var active = NAV_TABS.some(function(t){ return t[0] === view.name; }) ? view.name : lastTab;
+  return '<div class="nav-in">' + NAV_TABS.map(function(t){
+    var badge = '';
+    if (t[0] === 'orders' && inboxOrders.length) badge = '<span class="nav-badge">' + inboxOrders.length + '</span>';
+    if (t[0] === 'reviews' && inboxReviews.length) badge = '<span class="nav-badge">' + inboxReviews.length + '</span>';
+    return '<button class="nav-btn' + (t[0] === active ? ' on' : '') + '" data-act="nav" data-tab="' + t[0] + '">'
+      + badge + '<span class="ni">' + t[1] + '</span><span class="nl">' + t[2] + '</span></button>';
+  }).join('') + '</div>';
+}
+
 /* ===== রেন্ডার + বাটনের কাজ ===== */
 function render(){
   var app = $('app');
   $('logoutBtn').style.display = user ? '' : 'none';
   $('headSub').textContent = user
-    ? ('লগইন: ' + user.email + (canWrite() ? ' ✓' : ''))
+    ? ('অ্যাডমিন · লগইন: ' + user.email + (canWrite() ? ' ✓' : ''))
     : 'অ্যাডমিন লগইন';
-  if (!user) { app.innerHTML = loginHTML(); return; }
+  if (!user) { $('bottomNav').style.display = 'none'; app.innerHTML = loginHTML(); return; }
   if (view.name === 'loading' || !DATA) {
+    $('bottomNav').style.display = 'none';
     app.innerHTML = '<div class="spin"></div><p class="center muted">ডেটা আনা হচ্ছে…</p>';
     return;
   }
   if (view.name === 'home') app.innerHTML = homeHTML();
+  else if (view.name === 'preview') app.innerHTML = previewHTML();
+  else if (view.name === 'prices') app.innerHTML = pricesHTML();
+  else if (view.name === 'services') app.innerHTML = servicesHTML();
+  else if (view.name === 'cards') app.innerHTML = cardsHTML();
+  else if (view.name === 'visitors') app.innerHTML = visitorsHTML();
+  else if (view.name === 'avatar') app.innerHTML = avatarHTML();
   else if (view.name === 'cat') app.innerHTML = categoryHTML(view.id);
   else if (view.name === 'svc') app.innerHTML = serviceHTML(view.id, view.draft);
   else if (view.name === 'catEdit') app.innerHTML = categoryEditHTML(view.id, view.draft);
@@ -867,12 +1156,22 @@ function render(){
   else if (view.name === 'reviews') app.innerHTML = reviewsHTML();
   else if (view.name === 'orders') app.innerHTML = ordersHTML();
   else app.innerHTML = homeHTML();
+  var nav = $('bottomNav');
+  nav.style.display = '';
+  nav.innerHTML = navHTML();
 
   var search = $('homeSearch');
   if (search) {
     search.addEventListener('input', function(){
       view.q = search.value;
       $('searchResults').innerHTML = searchResultsHTML(view.q);
+    });
+  }
+  var inStock = $('inStock');
+  if (inStock) {
+    inStock.addEventListener('change', function(){
+      $('inStockLabel').textContent = inStock.checked
+        ? 'In Stock — বিক্রি হচ্ছে' : 'Stock নেই — বিক্রি বন্ধ';
     });
   }
   var stock = $('fStock');
@@ -890,7 +1189,80 @@ document.addEventListener('click', function(e){
   var act = btn.getAttribute('data-act');
   var id = btn.getAttribute('data-id');
 
-  if (act === 'googleLogin') googleLogin();
+  if (act === 'nav') {
+    lastTab = btn.getAttribute('data-tab');
+    go({ name: lastTab, sel: view.sel });
+  }
+  else if (act === 'backTab') go({ name: lastTab, sel: view.sel });
+  else if (act === 'pickPrice' || act === 'pickService') {
+    view.sel = id; view.draftSvc = null; render();
+    setTimeout(function(){
+      var ed = $('inlineEditor');
+      if (ed) ed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+  else if (act === 'addPlanInline' || act === 'delPlanInline') {
+    var mode0 = btn.getAttribute('data-mode');
+    var draft0 = collectInline(mode0);
+    if (act === 'addPlanInline') draft0.plans.push({ t: '', p: null, old: null, note: '' });
+    else draft0.plans.splice(Number(btn.getAttribute('data-i')), 1);
+    view.draftSvc = draft0; render();
+  }
+  else if (act === 'saveInline') {
+    var mode1 = btn.getAttribute('data-mode');
+    var svcIn = collectInline(mode1);
+    svcIn.plans = svcIn.plans.filter(function(pl){ return pl.t !== ''; });
+    var idxIn = DATA.services.findIndex(function(x){ return x.uid === svcIn.uid; });
+    var backupIn = clone(DATA.services);
+    if (idxIn >= 0) DATA.services[idxIn] = svcIn;
+    saveSite('"' + svcIn.name + '" সেভ হয়ে গেছে ✓').then(function(ok){
+      if (!ok) { DATA.services = backupIn; render(); return; }
+      view.draftSvc = null; render();
+    });
+  }
+  else if (act === 'toggleStock') {
+    var svcT = serviceByUid(id);
+    if (!svcT) return;
+    var backupT = clone(DATA.services);
+    svcT.stock = !svcT.stock;
+    saveSite('"' + svcT.name + '" — ' + (svcT.stock ? 'In Stock করা হয়েছে ✓' : 'Stock নেই করা হয়েছে ✓')).then(function(ok){
+      if (!ok) { DATA.services = backupT; render(); }
+    });
+  }
+  else if (act === 'refreshPreview') {
+    var frame = $('sitePreview');
+    if (frame) frame.src = SITE_URL + '?r=' + Date.now();
+    toast('প্রিভিউ আবার লোড হচ্ছে…');
+  }
+  else if (act === 'refreshVisitors') {
+    toast('ভিজিটর গোনার ব্যবস্থা এখনো বসানো হয়নি — লাইভ ধাপে বসালে এখানে আসল সংখ্যা আসবে।', true);
+  }
+  else if (act === 'saveAvatar') {
+    var backupAv = clone(DATA.settings);
+    AVATAR_TEXT_KEYS.forEach(function(pair){
+      DATA.settings.texts[pair[0]] = $('av_' + pair[0]).value;
+    });
+    saveSite('ইনট্রোর লেখা সেভ হয়ে গেছে ✓').then(function(ok){
+      if (!ok) { DATA.settings = backupAv; render(); }
+    });
+  }
+  else if (act === 'moveSvc') {
+    var dir = Number(btn.getAttribute('data-dir'));
+    var curSvc = serviceByUid(id);
+    if (!curSvc) return;
+    var sameCat = DATA.services.filter(function(x){ return x.catId === curSvc.catId; });
+    var pos = sameCat.findIndex(function(x){ return x.uid === id; });
+    var other = sameCat[pos + dir];
+    if (!other) { toast(dir < 0 ? 'এটা আগেই সবার আগে আছে।' : 'এটা আগেই সবার পরে আছে।', true); return; }
+    var i1 = DATA.services.findIndex(function(x){ return x.uid === id; });
+    var i2 = DATA.services.findIndex(function(x){ return x.uid === other.uid; });
+    var backupM = clone(DATA.services);
+    DATA.services[i1] = other; DATA.services[i2] = curSvc;
+    saveSite('কার্ডের জায়গা বদলে গেছে ✓').then(function(ok){
+      if (!ok) { DATA.services = backupM; render(); }
+    });
+  }
+  else if (act === 'googleLogin') googleLogin();
   else if (act === 'emailLogin') emailLogin();
   else if (act === 'emailSignup') emailSignup();
   else if (act === 'resetPass') resetPass();
@@ -898,7 +1270,7 @@ document.addEventListener('click', function(e){
   else if (act === 'checkVerified') checkVerified();
   else if (act === 'home') go({ name: 'home', q: '' });
   else if (act === 'openCat') go({ name: 'cat', id: id });
-  else if (act === 'openSvc') go({ name: 'svc', id: id });
+  else if (act === 'openSvc') go({ name: 'svc', id: id, from: lastTab });
   else if (act === 'openSettings') go({ name: 'settings' });
   else if (act === 'openReviews') go({ name: 'reviews' });
   else if (act === 'openOrders') go({ name: 'orders' });
@@ -926,7 +1298,7 @@ document.addEventListener('click', function(e){
   }
   else if (act === 'newSvc') {
     var uid = 's' + Date.now().toString(36);
-    go({ name: 'svc', id: uid, draft: {
+    go({ name: 'svc', id: uid, from: lastTab, draft: {
       uid: uid, catId: id, name: '', desc: '', points: [], badge: '',
       offer: WA_PRICE, official: '', stock: true, poster: '', logo: '', icon: 'spark',
       plans: [{ t: '', p: null, old: null, note: '' }]
@@ -952,9 +1324,11 @@ document.addEventListener('click', function(e){
     var idx = DATA.services.findIndex(function(s){ return s.uid === id; });
     var backup = clone(DATA.services);
     if (idx >= 0) DATA.services[idx] = svc; else DATA.services.push(svc);
+    var fromTab = view.from;
     saveSite('"' + svc.name + '" সেভ হয়ে গেছে ✓').then(function(ok){
       if (!ok) { DATA.services = backup; render(); return; }
-      go({ name: 'cat', id: svc.catId });
+      if (fromTab && fromTab !== 'home') { lastTab = fromTab; go({ name: fromTab, sel: svc.uid }); }
+      else go({ name: 'cat', id: svc.catId });
     });
   }
   else if (act === 'delSvc') {
@@ -966,9 +1340,11 @@ document.addEventListener('click', function(e){
       var backup = clone(DATA.services);
       var catId = svcDel ? svcDel.catId : null;
       DATA.services = DATA.services.filter(function(s){ return s.uid !== id; });
+      var fromTab2 = view.from;
       saveSite('সার্ভিস মুছে ফেলা হয়েছে।').then(function(ok){
         if (!ok) { DATA.services = backup; render(); return; }
-        go({ name: 'cat', id: catId });
+        if (fromTab2 && fromTab2 !== 'home') { lastTab = fromTab2; go({ name: fromTab2 }); }
+        else go({ name: 'cat', id: catId });
       });
     });
   }
@@ -1090,6 +1466,18 @@ document.addEventListener('click', function(e){
   }
 });
 
+function applyThemeLabel(){
+  var t = document.documentElement.getAttribute('data-theme') || 'light';
+  $('themeBtn').textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+}
+$('themeBtn').addEventListener('click', function(){
+  var cur = document.documentElement.getAttribute('data-theme') || 'light';
+  var next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('sgxAdminTheme', next); } catch (e) {}
+  applyThemeLabel();
+});
+applyThemeLabel();
 $('logoutBtn').addEventListener('click', function(){
   auth.signOut().then(function(){ toast('বের হয়ে গেছেন। আবার লগইন করতে পারবেন।'); });
 });
